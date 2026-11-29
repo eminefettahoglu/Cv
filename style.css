@@ -4,23 +4,73 @@
   --bg-soft: #fcfaf7;
   --border-soft: #ebe4da;
 
+  --glow-sage: rgba(234, 242, 237, 0.85);
+  --glow-rose: rgba(247, 235, 235, 0.85);
+  --glow-lavender: rgba(239, 237, 246, 0.7);
+
   --text-primary: #2f3330;
   --text-secondary: #5d635e;
   --text-muted: #7d837e;
 
   --sage: #6f9483;
   --sage-soft: #eaf2ed;
+  --sage-text: #355446;
+  --sage-border: #d7e4dc;
+  --sage-hover: #dfece4;
+
   --rose: #c48781;
   --rose-soft: #f7ebeb;
+  --rose-text: #844c47;
+
   --lavender: #8c84a8;
   --lavender-soft: #efedf6;
+  --lavender-text: #534c6e;
+
   --sand: #c29b70;
   --sand-soft: #f8f0e6;
+  --sand-text: #705334;
 
+  --dot-empty: #e4ddd2;
   --shadow-sheet: 0 12px 36px rgba(64, 52, 41, 0.06);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-pill: 999px;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #181b19;
+  --bg-sheet: #202421;
+  --bg-soft: #262b28;
+  --border-soft: #343b37;
+
+  --glow-sage: rgba(111, 148, 131, 0.14);
+  --glow-rose: rgba(196, 135, 129, 0.12);
+  --glow-lavender: rgba(140, 132, 168, 0.14);
+
+  --text-primary: #eef1ee;
+  --text-secondary: #c1c8c2;
+  --text-muted: #939b95;
+
+  --sage: #8fb8a4;
+  --sage-soft: rgba(143, 184, 164, 0.16);
+  --sage-text: #b7dac8;
+  --sage-border: rgba(143, 184, 164, 0.34);
+  --sage-hover: rgba(143, 184, 164, 0.24);
+
+  --rose: #d99d97;
+  --rose-soft: rgba(217, 157, 151, 0.16);
+  --rose-text: #eabdb8;
+
+  --lavender: #ada5c9;
+  --lavender-soft: rgba(173, 165, 201, 0.17);
+  --lavender-text: #ccc6e3;
+
+  --sand: #d4b086;
+  --sand-soft: rgba(212, 176, 134, 0.16);
+  --sand-text: #e6cca9;
+
+  --dot-empty: #3d4440;
+  --shadow-sheet: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 
 *,
@@ -39,12 +89,13 @@ body {
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--text-primary);
   background:
-    radial-gradient(circle at 12% 10%, rgba(234, 242, 237, 0.85), transparent 36%),
-    radial-gradient(circle at 88% 14%, rgba(247, 235, 235, 0.85), transparent 34%),
-    radial-gradient(circle at 80% 88%, rgba(239, 237, 246, 0.7), transparent 36%),
+    radial-gradient(circle at 12% 10%, var(--glow-sage), transparent 36%),
+    radial-gradient(circle at 88% 14%, var(--glow-rose), transparent 34%),
+    radial-gradient(circle at 80% 88%, var(--glow-lavender), transparent 36%),
     var(--bg-page);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .page-wrapper {
@@ -87,31 +138,38 @@ body {
   outline: none;
 }
 
-.print-btn {
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 9px 16px;
-  border: 1px solid #d7e4dc;
+  border: 1px solid var(--sage-border);
   border-radius: var(--radius-pill);
   background-color: var(--sage-soft);
-  color: #355446;
+  color: var(--sage-text);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.print-btn:hover,
-.print-btn:focus-visible {
-  background-color: #dfece4;
+.action-btn:hover,
+.action-btn:focus-visible {
+  background-color: var(--sage-hover);
   box-shadow: 0 4px 12px rgba(111, 148, 131, 0.18);
   transform: translateY(-1px);
   outline: none;
 }
 
-.print-btn svg {
+.action-btn svg {
   width: 16px;
   height: 16px;
   fill: none;
@@ -119,6 +177,31 @@ body {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.theme-btn {
+  border-color: var(--border-soft);
+  background-color: var(--bg-sheet);
+  color: var(--text-secondary);
+}
+
+.theme-btn:hover,
+.theme-btn:focus-visible {
+  background-color: var(--lavender-soft);
+  border-color: var(--lavender);
+  color: var(--text-primary);
+}
+
+.theme-btn .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-btn .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-btn .icon-sun {
+  display: block;
 }
 
 /* Ana CV Kartı */
@@ -129,6 +212,7 @@ body {
   box-shadow: var(--shadow-sheet);
   overflow: hidden;
   padding: 36px 40px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Giriş Alanı */
@@ -152,7 +236,7 @@ body {
   padding: 5px 13px;
   border-radius: var(--radius-pill);
   background-color: var(--sage-soft);
-  color: #3f6151;
+  color: var(--sage-text);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -187,7 +271,7 @@ body {
 
 .meta-link:hover,
 .meta-link:focus-visible {
-  color: #3f6151;
+  color: var(--sage-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   outline: none;
@@ -260,6 +344,7 @@ body {
   background-color: var(--bg-soft);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .timeline-item h3 {
@@ -295,12 +380,12 @@ body {
 
 .pill-rose {
   background-color: var(--rose-soft);
-  color: #844c47;
+  color: var(--rose-text);
 }
 
 .pill-lavender {
   background-color: var(--lavender-soft);
-  color: #534c6e;
+  color: var(--lavender-text);
 }
 
 /* Yabancı Dil */
@@ -333,7 +418,7 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: #e4ddd2;
+  background-color: var(--dot-empty);
 }
 
 .level-dots span.filled {
@@ -348,7 +433,7 @@ body {
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   background-color: var(--sand-soft);
-  color: #705334;
+  color: var(--sand-text);
   font-size: 0.92rem;
   font-weight: 600;
 }
@@ -389,7 +474,7 @@ body {
 
 .contact-card:hover,
 .contact-card:focus-visible {
-  border-color: #c5d7cd;
+  border-color: var(--sage-border);
   background-color: var(--sage-soft);
   transform: translateY(-1px);
   outline: none;
@@ -443,6 +528,27 @@ body {
   @page {
     size: A4;
     margin: 12mm;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg-sheet: #ffffff;
+    --bg-soft: #fcfaf7;
+    --border-soft: #ebe4da;
+    --text-primary: #2f3330;
+    --text-secondary: #5d635e;
+    --text-muted: #7d837e;
+    --sage: #6f9483;
+    --sage-soft: #eaf2ed;
+    --sage-text: #355446;
+    --rose-soft: #f7ebeb;
+    --rose-text: #844c47;
+    --lavender-soft: #efedf6;
+    --lavender-text: #534c6e;
+    --sand-soft: #f8f0e6;
+    --sand-text: #705334;
+    --dot-empty: #e4ddd2;
   }
 
   body {
