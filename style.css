@@ -364,6 +364,10 @@ body {
   margin-bottom: 6px;
 }
 
+.timeline-top:last-child {
+  margin-bottom: 0;
+}
+
 .timeline-subtitle {
   margin: 0;
   color: var(--text-secondary);
