@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -37,6 +37,7 @@
         <a href="#egitim" data-i18n="navEducation">Eğitim</a>
         <a href="#deneyim" data-i18n="navExperience">Deneyim</a>
         <a href="#gonullulukler" data-i18n="navVolunteering">Gönüllülükler</a>
+        <a href="#beceriler" data-i18n="navCompetencies">Beceriler</a>
         <a href="#sertifikalar" data-i18n="navCertificates">Sertifikalar</a>
         <a href="#yetenekler" data-i18n="navSkills">Dil &amp; İlgi Alanları</a>
         <a href="#iletisim" data-i18n="navContact">İletişim</a>
@@ -186,6 +187,13 @@
         <div class="formal-list">
           <article class="timeline-item">
             <div class="timeline-top">
+              <h3 data-i18n="expClubTitle">Üniversite Sosyal Hizmet Kulübü</h3>
+              <span class="pill" data-i18n="expClubTag">Organizasyon</span>
+            </div>
+            <p class="timeline-subtitle" data-i18n="expClubDetail">Kulüp etkinlikleri ve organizasyon süreçlerinin planlanması ve yürütülmesi</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-top">
               <h3 data-i18n="expRole">Muhasebe Stajyeri</h3>
               <span class="pill">2024 – 2025</span>
             </div>
@@ -206,6 +214,31 @@
               <span class="pill" data-i18n="volRole">Gönüllü</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- Beceriler -->
+      <section id="beceriler" class="cv-section">
+        <div class="section-header">
+          <h2 data-i18n="competenciesTitle">Beceriler</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <span class="skill-name" data-i18n="skillCase">Vaka Yönetimi ve Takibi</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-i18n="skillInterview">Görüşme Teknikleri</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-i18n="skillCrisis">Kriz Müdahalesi</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-i18n="skillStress">Stres Yönetimi</span>
+          </div>
+          <div class="skill-item skill-item-wide">
+            <span class="skill-name" data-i18n="skillDigital">Dijital ve Ofis Araçları</span>
+            <span class="pill" data-i18n="skillDigitalLevel">Temel Düzey</span>
+          </div>
         </div>
       </section>
 
@@ -492,6 +525,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

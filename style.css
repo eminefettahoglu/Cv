@@ -450,6 +450,35 @@ body {
   stroke-linejoin: round;
 }
 
+/* Beceriler */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+}
+
+.skill-item-wide {
+  grid-column: 1 / -1;
+}
+
+.skill-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
 /* Sertifikalar ve Belgeler */
 .certificates-grid {
   display: grid;
@@ -753,8 +782,13 @@ body {
 
   .two-col-grid,
   .contact-grid,
-  .certificates-grid {
+  .certificates-grid,
+  .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-item-wide {
+    grid-column: auto;
   }
 }
 
@@ -810,13 +844,15 @@ body {
   .two-col-grid,
   .contact-card,
   .cert-card,
-  .timeline-item {
+  .timeline-item,
+  .skill-item {
     break-inside: avoid;
   }
 
   .two-col-grid,
   .contact-grid,
-  .certificates-grid {
+  .certificates-grid,
+  .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
