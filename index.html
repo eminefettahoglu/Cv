@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -100,10 +100,13 @@
     <main class="cv-sheet">
       <!-- Başlık / Giriş Alanı (Fotoğrafsız) -->
       <section class="hero" aria-label="Kişisel Bilgiler">
-        <div class="hero-accent" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="role-badge" data-i18n="roleBadge">Sosyal Hizmet Öğrencisi</span>
-          <h1>Emine Fettahoğlu</h1>
+          <div class="hero-top-row">
+            <div>
+              <h1>Emine Fettahoğlu</h1>
+              <p class="role-badge" data-i18n="roleBadge">Sosyal Hizmet Öğrencisi</p>
+            </div>
+          </div>
           <div class="meta-row">
             <span class="meta-item">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -143,7 +146,6 @@
       <!-- Hakkımda -->
       <section id="hakkimda" class="cv-section">
         <div class="section-header">
-          <span class="section-dot dot-sage" aria-hidden="true"></span>
           <h2 data-i18n="aboutTitle">Hakkımda</h2>
         </div>
         <p class="about-text" data-i18n="aboutText">
@@ -153,66 +155,65 @@
         </p>
       </section>
 
-      <!-- Eğitim ve Deneyim -->
-      <div class="two-col-grid">
-        <section id="egitim" class="cv-section card-soft">
-          <div class="section-header">
-            <span class="section-dot dot-rose" aria-hidden="true"></span>
-            <h2 data-i18n="educationTitle">Eğitim</h2>
-          </div>
+      <!-- Eğitim -->
+      <section id="egitim" class="cv-section">
+        <div class="section-header">
+          <h2 data-i18n="educationTitle">Eğitim</h2>
+        </div>
+        <div class="formal-list">
           <article class="timeline-item">
             <div class="timeline-top">
               <h3 data-i18n="eduUniName">Sabahattin Zaim Üniversitesi</h3>
-              <span class="pill pill-rose" data-i18n="eduUniStatus">Devam Ediyor</span>
+              <span class="pill" data-i18n="eduUniStatus">Devam Ediyor</span>
             </div>
             <p class="timeline-subtitle" data-i18n="eduUniDept">Sosyal Hizmet (Lisans)</p>
           </article>
           <article class="timeline-item">
             <div class="timeline-top">
               <h3 data-i18n="eduHighName">Şehit Osman Yıldız Mesleki ve Teknik Anadolu Lisesi</h3>
-              <span class="pill pill-rose">2021 – 2025</span>
+              <span class="pill">2021 – 2025</span>
             </div>
             <p class="timeline-subtitle" data-i18n="eduHighDept">Muhasebe ve Finansman</p>
           </article>
-        </section>
+        </div>
+      </section>
 
-        <section id="deneyim" class="cv-section card-soft">
-          <div class="section-header">
-            <span class="section-dot dot-lavender" aria-hidden="true"></span>
-            <h2 data-i18n="experienceTitle">Deneyim</h2>
-          </div>
+      <!-- Deneyim -->
+      <section id="deneyim" class="cv-section">
+        <div class="section-header">
+          <h2 data-i18n="experienceTitle">Deneyim</h2>
+        </div>
+        <div class="formal-list">
           <article class="timeline-item">
             <div class="timeline-top">
               <h3 data-i18n="expRole">Muhasebe Stajyeri</h3>
-              <span class="pill pill-lavender">2024 – 2025</span>
+              <span class="pill">2024 – 2025</span>
             </div>
             <p class="timeline-subtitle" data-i18n="expDetail">Muhasebe ve Finansman Stajı (1 Yıl)</p>
           </article>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <!-- Gönüllülükler -->
       <section id="gonullulukler" class="cv-section">
         <div class="section-header">
-          <span class="section-dot dot-sage" aria-hidden="true"></span>
           <h2 data-i18n="volunteeringTitle">Gönüllülükler</h2>
         </div>
-        <article class="card-soft timeline-item">
-          <div class="timeline-top">
-            <h3 data-i18n="volOrg">Yeşilay</h3>
-            <span class="pill pill-sage" data-i18n="volRole">Gönüllü</span>
-          </div>
-        </article>
+        <div class="formal-list">
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <h3 data-i18n="volOrg">Yeşilay</h3>
+              <span class="pill" data-i18n="volRole">Gönüllü</span>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- Sertifikalar ve Belgeler -->
       <section id="sertifikalar" class="cv-section">
         <div class="section-header section-header-between">
-          <div class="section-title-group">
-            <span class="section-dot dot-lavender" aria-hidden="true"></span>
-            <h2 data-i18n="certsTitle">Sertifikalar ve Belgeler</h2>
-          </div>
-          <span class="pill pill-sage" data-i18n="certsCount">5 Belge</span>
+          <h2 data-i18n="certsTitle">Sertifikalar ve Belgeler</h2>
+          <span class="pill" data-i18n="certsCount">5 Belge</span>
         </div>
 
         <div class="certificates-grid">
@@ -395,12 +396,11 @@
 
       <!-- Yabancı Dil ve İlgi Alanları -->
       <div id="yetenekler" class="two-col-grid">
-        <section class="cv-section card-soft">
+        <section class="cv-section">
           <div class="section-header">
-            <span class="section-dot dot-sage" aria-hidden="true"></span>
             <h2 data-i18n="languagesTitle">Yabancı Dil</h2>
           </div>
-          <div class="detail-row">
+          <div class="card-soft detail-row">
             <div>
               <strong data-i18n="langEnglish">İngilizce</strong>
               <span class="detail-muted" data-i18n="langLevel">Orta Seviye</span>
@@ -415,12 +415,11 @@
           </div>
         </section>
 
-        <section class="cv-section card-soft">
+        <section class="cv-section">
           <div class="section-header">
-            <span class="section-dot dot-sand" aria-hidden="true"></span>
             <h2 data-i18n="interestsTitle">İlgi Alanları</h2>
           </div>
-          <div class="interests-list">
+          <div class="card-soft interests-list">
             <div class="interest-chip">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M9 18V5l12-2v13" />
@@ -443,7 +442,6 @@
       <!-- İletişim -->
       <section id="iletisim" class="cv-section contact-section">
         <div class="section-header">
-          <span class="section-dot dot-rose" aria-hidden="true"></span>
           <h2 data-i18n="contactTitle">İletişim</h2>
         </div>
         <div class="contact-grid">
