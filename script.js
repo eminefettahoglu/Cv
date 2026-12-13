@@ -1,20 +1,222 @@
 (function () {
-  const root = document.documentElement;
-  const toggleBtn = document.getElementById('theme-toggle');
-  const label = document.getElementById('theme-label');
+  const TRANSLATIONS = {
+    tr: {
+      pageTitle: 'Emine Fettahoğlu — Kişisel CV',
+      navAbout: 'Hakkımda',
+      navEducation: 'Eğitim',
+      navExperience: 'Deneyim',
+      navVolunteering: 'Gönüllülükler',
+      navCertificates: 'Sertifikalar',
+      navSkills: 'Dil & İlgi Alanları',
+      navContact: 'İletişim',
+      printBtn: 'Yazdır / PDF Kaydet',
+      printAria: 'Sayfayı yazdır veya PDF olarak kaydet',
+      themeToDark: 'Koyu Mod',
+      themeToLight: 'Açık Mod',
+      themeToDarkAria: 'Koyu moda geç',
+      themeToLightAria: 'Açık moda geç',
+      langSwitchLabel: 'English',
+      langSwitchAria: 'Dili İngilizceye çevir',
+      roleBadge: 'Sosyal Hizmet Öğrencisi',
+      location: 'İstanbul, Türkiye',
+      aboutTitle: 'Hakkımda',
+      aboutText:
+        'Sosyal Hizmet alanında eğitimime devam ederken mesleki ve kişisel açıdan kendimi geliştirmeye odaklanıyorum. Mezuniyetimin ardından özellikle çocuk alanında çalışmalar yürüterek çocukların yaşamına ve toplumsal refaha anlamlı katkılar sağlamayı hedefliyorum.',
+      educationTitle: 'Eğitim',
+      eduUniName: 'Sabahattin Zaim Üniversitesi',
+      eduUniStatus: 'Devam Ediyor',
+      eduUniDept: 'Sosyal Hizmet (Lisans)',
+      eduHighName: 'Şehit Osman Yıldız Mesleki ve Teknik Anadolu Lisesi',
+      eduHighDept: 'Muhasebe ve Finansman',
+      experienceTitle: 'Deneyim',
+      expRole: 'Muhasebe Stajyeri',
+      expDetail: 'Muhasebe ve Finansman Stajı (1 Yıl)',
+      volunteeringTitle: 'Gönüllülükler',
+      volOrg: 'Yeşilay',
+      volRole: 'Gönüllü',
+      certsTitle: 'Sertifikalar ve Belgeler',
+      certsCount: '5 Belge',
+      certTypeParticipation: 'Katılım Belgesi',
+      certTypeCourse: 'Kurs Bitirme Belgesi',
+      certViewBtn: 'Belgeyi Görüntüle',
+      cert1Date: '17 Aralık 2025',
+      cert1Title: 'Romantik İlişkilerde Borderline ve Bipolar Bozukluk',
+      cert1Issuer: 'Etkili Psikoloji · Uzm. Kln. Psk. Nihal Karagöz',
+      cert1Meta: 'Etkili Psikoloji · Uzm. Kln. Psk. Nihal Karagöz · 17 Aralık 2025',
+      cert2Date: '02 Aralık 2025',
+      cert2Title: 'Davranışsal Bağımlılıkları Anlamak',
+      cert2Issuer: 'İstanbul Sabahattin Zaim Üniversitesi · Bağımlılıkla Mücadele Komisyonu',
+      cert2Meta: 'İstanbul Sabahattin Zaim Üniversitesi · Bağımlılıkla Mücadele Komisyonu · 02 Aralık 2025',
+      cert3Date: '07 Ekim 2025',
+      cert3Title: 'Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon',
+      cert3Issuer: 'SHF Sosyal Hizmet Akademisi',
+      cert3Meta: 'SHF Sosyal Hizmet Akademisi · 07 Ekim 2025',
+      cert4Date: '15 Ocak 2024 · 12 Saat',
+      cert4Title: 'Çalışanların İş Sağlığı ve Güvenliği (Tehlikeli Sınıfta Yer Alan İş Yerleri)',
+      cert4Issuer: 'T.C. Millî Eğitim Bakanlığı · Bahçelievler Halk Eğitimi Merkezi',
+      cert4Meta: 'T.C. Millî Eğitim Bakanlığı · Bahçelievler Halk Eğitimi Merkezi · 15 Ocak 2024 (12 Saat)',
+      cert5Date: 'Genç Kızılay İZÜ',
+      cert5Title: 'Akran Eğitimi',
+      cert5Issuer: 'Genç Kızılay · İstanbul Sabahattin Zaim Üniversitesi Eğitim Birimi',
+      cert5Meta: 'Genç Kızılay · İstanbul Sabahattin Zaim Üniversitesi Eğitim Birimi',
+      languagesTitle: 'Yabancı Dil',
+      langEnglish: 'İngilizce',
+      langLevel: 'Orta Seviye',
+      langLevelAria: 'Orta seviye (5 üzerinden 3)',
+      interestsTitle: 'İlgi Alanları',
+      interestGuitar: 'Gitar Çalmak',
+      interestComputer: 'Bilgisayar',
+      contactTitle: 'İletişim',
+      contactEmail: 'E-posta',
+      footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
+      modalFullSize: 'Tam Boyut',
+      modalCloseAria: 'Önizlemeyi kapat',
+    },
+    en: {
+      pageTitle: 'Emine Fettahoğlu — Personal CV',
+      navAbout: 'About',
+      navEducation: 'Education',
+      navExperience: 'Experience',
+      navVolunteering: 'Volunteering',
+      navCertificates: 'Certificates',
+      navSkills: 'Languages & Interests',
+      navContact: 'Contact',
+      printBtn: 'Print / Save PDF',
+      printAria: 'Print page or save as PDF',
+      themeToDark: 'Dark Mode',
+      themeToLight: 'Light Mode',
+      themeToDarkAria: 'Switch to dark mode',
+      themeToLightAria: 'Switch to light mode',
+      langSwitchLabel: 'Türkçe',
+      langSwitchAria: 'Dili Türkçeye çevir',
+      roleBadge: 'Social Work Student',
+      location: 'Istanbul, Turkey',
+      aboutTitle: 'About',
+      aboutText:
+        'While continuing my undergraduate studies in Social Work, I focus on my professional and personal development. After graduation, I aim to work especially in the field of child welfare and make meaningful contributions to children’s lives and social well-being.',
+      educationTitle: 'Education',
+      eduUniName: 'Sabahattin Zaim University',
+      eduUniStatus: 'Ongoing',
+      eduUniDept: 'Social Work (Undergraduate)',
+      eduHighName: 'Şehit Osman Yıldız Vocational and Technical Anatolian High School',
+      eduHighDept: 'Accounting and Finance',
+      experienceTitle: 'Experience',
+      expRole: 'Accounting Intern',
+      expDetail: 'Accounting and Finance Internship (1 Year)',
+      volunteeringTitle: 'Volunteering',
+      volOrg: 'Turkish Green Crescent (Yeşilay)',
+      volRole: 'Volunteer',
+      certsTitle: 'Certificates & Documents',
+      certsCount: '5 Certificates',
+      certTypeParticipation: 'Certificate of Participation',
+      certTypeCourse: 'Course Completion Certificate',
+      certViewBtn: 'View Certificate',
+      cert1Date: 'December 17, 2025',
+      cert1Title: 'Borderline and Bipolar Disorder in Romantic Relationships',
+      cert1Issuer: 'Etkili Psikoloji · Spec. Clin. Psych. Nihal Karagöz',
+      cert1Meta: 'Etkili Psikoloji · Spec. Clin. Psych. Nihal Karagöz · December 17, 2025',
+      cert2Date: 'December 2, 2025',
+      cert2Title: 'Understanding Behavioral Addictions',
+      cert2Issuer: 'Istanbul Sabahattin Zaim University · Anti-Addiction Commission',
+      cert2Meta: 'Istanbul Sabahattin Zaim University · Anti-Addiction Commission · December 2, 2025',
+      cert3Date: 'October 7, 2025',
+      cert3Title: 'Thesis Writing Process: Sources, Methods & Motivation',
+      cert3Issuer: 'SHF Social Work Academy',
+      cert3Meta: 'SHF Social Work Academy · October 7, 2025',
+      cert4Date: 'January 15, 2024 · 12 Hours',
+      cert4Title: 'Occupational Health and Safety (Hazardous Workplaces)',
+      cert4Issuer: 'Ministry of National Education · Bahçelievler Public Education Center',
+      cert4Meta: 'Ministry of National Education · Bahçelievler Public Education Center · January 15, 2024 (12 Hours)',
+      cert5Date: 'Young Red Crescent IZU',
+      cert5Title: 'Peer Education',
+      cert5Issuer: 'Young Red Crescent · Istanbul Sabahattin Zaim University Education Unit',
+      cert5Meta: 'Young Red Crescent · Istanbul Sabahattin Zaim University Education Unit',
+      languagesTitle: 'Languages',
+      langEnglish: 'English',
+      langLevel: 'Intermediate',
+      langLevelAria: 'Intermediate (3 out of 5)',
+      interestsTitle: 'Interests',
+      interestGuitar: 'Playing Guitar',
+      interestComputer: 'Computers',
+      contactTitle: 'Contact',
+      contactEmail: 'Email',
+      footerText: 'Emine Fettahoğlu · Personal CV Page',
+      modalFullSize: 'Full Size',
+      modalCloseAria: 'Close preview',
+    },
+  };
 
-  if (toggleBtn && label) {
-    function syncThemeUI(isDark) {
-      toggleBtn.setAttribute('aria-pressed', String(isDark));
-      toggleBtn.setAttribute('aria-label', isDark ? 'Açık moda geç' : 'Koyu moda geç');
-      label.textContent = isDark ? 'Açık Mod' : 'Koyu Mod';
+  const root = document.documentElement;
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  const langToggleBtn = document.getElementById('lang-toggle');
+  const langLabel = document.getElementById('lang-label');
+  const printBtn = document.getElementById('print-btn');
+  const levelDots = document.getElementById('lang-level-dots');
+
+  let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
+  let activeCertKey = null;
+
+  function syncThemeUI() {
+    if (!themeToggleBtn || !themeLabel) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const dict = TRANSLATIONS[currentLang];
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.setAttribute('aria-label', isDark ? dict.themeToLightAria : dict.themeToDarkAria);
+    themeLabel.textContent = isDark ? dict.themeToLight : dict.themeToDark;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'tr';
+    const dict = TRANSLATIONS[currentLang];
+
+    root.lang = currentLang;
+    if (currentLang === 'en') {
+      root.setAttribute('data-lang', 'en');
+    } else {
+      root.removeAttribute('data-lang');
     }
 
-    syncThemeUI(root.getAttribute('data-theme') === 'dark');
+    document.title = dict.pageTitle;
 
-    toggleBtn.addEventListener('click', function () {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.textContent = dict[key];
+      }
+    });
+
+    if (langToggleBtn && langLabel) {
+      langToggleBtn.setAttribute('aria-pressed', String(currentLang === 'en'));
+      langToggleBtn.setAttribute('aria-label', dict.langSwitchAria);
+      langLabel.textContent = dict.langSwitchLabel;
+    }
+
+    if (printBtn) {
+      printBtn.setAttribute('aria-label', dict.printAria);
+    }
+
+    if (levelDots) {
+      levelDots.setAttribute('aria-label', dict.langLevelAria);
+    }
+
+    if (modalCloseBtn) {
+      modalCloseBtn.setAttribute('aria-label', dict.modalCloseAria);
+    }
+
+    if (activeCertKey && modal && !modal.hidden) {
+      modalTitle.textContent = dict[activeCertKey + 'Title'] || '';
+      modalMeta.textContent = dict[activeCertKey + 'Meta'] || '';
+      modalImg.alt = modalTitle.textContent;
+    }
+
+    syncThemeUI();
+  }
+
+  // Tema düğmesi
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', function () {
       const nextIsDark = root.getAttribute('data-theme') !== 'dark';
-
       if (nextIsDark) {
         root.setAttribute('data-theme', 'dark');
       } else {
@@ -25,7 +227,18 @@
         localStorage.setItem('cv-theme', nextIsDark ? 'dark' : 'light');
       } catch (e) {}
 
-      syncThemeUI(nextIsDark);
+      syncThemeUI();
+    });
+  }
+
+  // Dil düğmesi
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', function () {
+      const nextLang = currentLang === 'tr' ? 'en' : 'tr';
+      try {
+        localStorage.setItem('cv-lang', nextLang);
+      } catch (e) {}
+      applyLanguage(nextLang);
     });
   }
 
@@ -37,19 +250,20 @@
   const modalOpenLink = document.getElementById('cert-modal-open');
   const modalCloseBtn = document.getElementById('cert-modal-close');
 
-  if (!modal || !modalImg || !modalTitle || !modalMeta || !modalOpenLink || !modalCloseBtn) {
-    return;
-  }
-
   let lastTrigger = null;
 
   function openModal(trigger) {
+    if (!modal || !modalImg || !modalTitle || !modalMeta || !modalOpenLink || !modalCloseBtn) return;
     const src = trigger.getAttribute('data-cert-src');
-    const title = trigger.getAttribute('data-cert-title') || '';
-    const meta = trigger.getAttribute('data-cert-meta') || '';
-    if (!src) return;
+    const certKey = trigger.getAttribute('data-cert-key');
+    if (!src || !certKey) return;
+
+    const dict = TRANSLATIONS[currentLang];
+    const title = dict[certKey + 'Title'] || '';
+    const meta = dict[certKey + 'Meta'] || '';
 
     lastTrigger = trigger;
+    activeCertKey = certKey;
     modalImg.src = src;
     modalImg.alt = title;
     modalTitle.textContent = title;
@@ -63,10 +277,11 @@
   }
 
   function closeModal() {
-    if (modal.hidden) return;
+    if (!modal || modal.hidden) return;
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
     modalImg.src = '';
+    activeCertKey = null;
     document.body.style.overflow = '';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
@@ -79,17 +294,22 @@
     });
   });
 
-  modalCloseBtn.addEventListener('click', closeModal);
+  if (modalCloseBtn && modal) {
+    modalCloseBtn.addEventListener('click', closeModal);
 
-  modal.addEventListener('click', function (event) {
-    if (event.target && event.target.getAttribute('data-close-modal') === 'true') {
-      closeModal();
-    }
-  });
+    modal.addEventListener('click', function (event) {
+      if (event.target && event.target.getAttribute('data-close-modal') === 'true') {
+        closeModal();
+      }
+    });
 
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !modal.hidden) {
-      closeModal();
-    }
-  });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  // Sayfa yüklenince kayıtlı dili uygula
+  applyLanguage(currentLang);
 })();

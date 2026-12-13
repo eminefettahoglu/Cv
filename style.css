@@ -193,6 +193,19 @@ body {
   color: var(--text-primary);
 }
 
+.lang-btn {
+  border-color: var(--border-soft);
+  background-color: var(--bg-sheet);
+  color: var(--text-secondary);
+}
+
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  background-color: var(--rose-soft);
+  border-color: var(--rose);
+  color: var(--text-primary);
+}
+
 .theme-btn .icon-sun {
   display: none;
 }
@@ -692,6 +705,12 @@ body {
 }
 
 /* İlgi Alanları */
+.interests-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .interest-chip {
   display: inline-flex;
   align-items: center;
