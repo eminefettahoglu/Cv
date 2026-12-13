@@ -379,6 +379,11 @@ body {
   white-space: nowrap;
 }
 
+.pill-sage {
+  background-color: var(--sage-soft);
+  color: var(--sage-text);
+}
+
 .pill-rose {
   background-color: var(--rose-soft);
   color: var(--rose-text);
@@ -387,6 +392,256 @@ body {
 .pill-lavender {
   background-color: var(--lavender-soft);
   color: var(--lavender-text);
+}
+
+/* Sertifikalar ve Belgeler */
+.section-header-between {
+  justify-content: space-between;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--sage-border);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(64, 52, 41, 0.08);
+}
+
+.cert-thumb-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  padding: 8px;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+  background-color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .cert-thumb-btn {
+  background-color: #191c1a;
+}
+
+.cert-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.cert-thumb-btn:hover img,
+.cert-thumb-btn:focus-visible img {
+  transform: scale(1.02);
+}
+
+.cert-thumb-btn:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: -2px;
+}
+
+.cert-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 15px 18px 16px;
+}
+
+.cert-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.cert-date {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.cert-body h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.cert-issuer {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.cert-actions {
+  margin-top: auto;
+}
+
+.cert-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sage-border);
+  background-color: var(--sage-soft);
+  color: var(--sage-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cert-view-btn:hover,
+.cert-view-btn:focus-visible {
+  background-color: var(--sage-hover);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Belge Önizleme Modalı */
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cert-modal[hidden] {
+  display: none;
+}
+
+.cert-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 24, 21, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.cert-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-sheet);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+
+.cert-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cert-modal-header h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cert-modal-header p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.cert-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cert-modal-link {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sage-border);
+  background-color: var(--sage-soft);
+  color: var(--sage-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cert-modal-link:hover,
+.cert-modal-link:focus-visible {
+  background-color: var(--sage-hover);
+  outline: none;
+}
+
+.cert-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-soft);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cert-modal-close:hover,
+.cert-modal-close:focus-visible {
+  background-color: var(--rose-soft);
+  border-color: var(--rose);
+  outline: none;
+}
+
+.cert-modal-body {
+  padding: 16px;
+  overflow: auto;
+  background-color: var(--bg-page);
+  display: flex;
+  justify-content: center;
+}
+
+.cert-modal-body img {
+  max-width: 100%;
+  max-height: 74vh;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* Yabancı Dil */
@@ -519,7 +774,8 @@ body {
   }
 
   .two-col-grid,
-  .contact-grid {
+  .contact-grid,
+  .certificates-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -576,13 +832,23 @@ body {
 
   .cv-section,
   .two-col-grid,
-  .contact-card {
+  .contact-card,
+  .cert-card {
     break-inside: avoid;
   }
 
   .two-col-grid,
-  .contact-grid {
+  .contact-grid,
+  .certificates-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cert-thumb-btn {
+    display: none !important;
+  }
+
+  .cert-issuer {
+    margin-bottom: 0;
   }
 
   a {
