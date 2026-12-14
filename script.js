@@ -659,6 +659,35 @@
     });
   });
 
+  // Yazdır / PDF Kaydet sırasında tüm açılır açıklamaları otomatik aç
+  let tempOpenedBodies = [];
+
+  function expandAllForPrint() {
+    if (tempOpenedBodies.length > 0) return;
+    document.querySelectorAll('.expand-body[hidden]').forEach(function (el) {
+      el.removeAttribute('hidden');
+      tempOpenedBodies.push(el);
+    });
+  }
+
+  function restoreAfterPrint() {
+    tempOpenedBodies.forEach(function (el) {
+      el.setAttribute('hidden', '');
+    });
+    tempOpenedBodies = [];
+  }
+
+  window.addEventListener('beforeprint', expandAllForPrint);
+  window.addEventListener('afterprint', restoreAfterPrint);
+
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      expandAllForPrint();
+      window.print();
+      setTimeout(restoreAfterPrint, 500);
+    });
+  }
+
   // Etkileşimli Arka Plan Su / Dalga Efekti
   const canvas = document.getElementById('bg-waves');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
