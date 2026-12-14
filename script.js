@@ -116,6 +116,14 @@
       copyEmailCopied: 'Kopyalandı!',
       copyEmailAria: 'E-posta adresini kopyala',
       copyGithubAria: 'GitHub bağlantısını kopyala',
+      quickMsgTitle: 'Hızlı Mesaj Gönder',
+      quickMsgNote: 'Mesajınız Gmail taslağı olarak hazırlanır',
+      msgSenderPlaceholder: 'Adınız / Kurumunuz',
+      msgSubjectPlaceholder: 'Konu (örn. Staj / Gönüllülük)',
+      msgBodyPlaceholder: 'Mesajınızı buraya yazabilirsiniz...',
+      msgSendBtn: 'Gmail ile Gönder',
+      msgDefaultSubject: 'CV Sayfası Üzerinden İletişim',
+      msgSenderLabel: 'Gönderen',
       footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
       modalDownload: 'İndir',
       modalFullSize: 'Tam Boyut',
@@ -240,6 +248,14 @@
       copyEmailCopied: 'Copied!',
       copyEmailAria: 'Copy email address',
       copyGithubAria: 'Copy GitHub link',
+      quickMsgTitle: 'Send a Quick Message',
+      quickMsgNote: 'Your message opens as a ready Gmail draft',
+      msgSenderPlaceholder: 'Your Name / Organization',
+      msgSubjectPlaceholder: 'Subject (e.g., Internship / Volunteering)',
+      msgBodyPlaceholder: 'Write your message here...',
+      msgSendBtn: 'Send via Gmail',
+      msgDefaultSubject: 'Contact via Personal CV Page',
+      msgSenderLabel: 'From',
       footerText: 'Emine Fettahoğlu · Personal CV Page',
       modalDownload: 'Download',
       modalFullSize: 'Full Size',
@@ -251,6 +267,7 @@
   };
 
   const root = document.documentElement;
+  const scrollProgressEl = document.getElementById('scroll-progress');
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const langToggleBtn = document.getElementById('lang-toggle');
@@ -277,6 +294,10 @@
   const modalCloseBtn = document.getElementById('cert-modal-close');
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const copyGithubBtn = document.getElementById('copy-github-btn');
+  const quickMsgForm = document.getElementById('quick-message-form');
+  const msgSenderInput = document.getElementById('msg-sender');
+  const msgSubjectInput = document.getElementById('msg-subject');
+  const msgBodyInput = document.getElementById('msg-body');
   const certTriggers = Array.from(document.querySelectorAll('[data-cert-src]'));
 
   let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
@@ -309,6 +330,13 @@
       const key = el.getAttribute('data-i18n');
       if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
         el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute('placeholder', dict[key]);
       }
     });
 
@@ -365,7 +393,7 @@
     syncThemeUI();
   }
 
-  // Aktif bölüm takibi (Scroll-Spy)
+  // Aktif bölüm takibi (Scroll-Spy) ve Okuma İlerleme Çubuğu
   function setActiveNav(sectionId) {
     navLinks.forEach(function (link) {
       link.classList.toggle('is-active', link.getAttribute('data-section') === sectionId);
@@ -380,6 +408,14 @@
   });
 
   function updateScrollState() {
+    const docHeight = document.documentElement.scrollHeight;
+    const maxScroll = docHeight - window.innerHeight;
+
+    if (scrollProgressEl) {
+      const progress = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      scrollProgressEl.style.width = progress.toFixed(1) + '%';
+    }
+
     if (backToTopBtn) {
       backToTopBtn.hidden = window.scrollY < 320;
     }
@@ -387,7 +423,6 @@
     if (observedSections.length === 0) return;
 
     const scrollBottom = window.innerHeight + window.scrollY;
-    const docHeight = document.documentElement.scrollHeight;
     if (scrollBottom >= docHeight - 24) {
       setActiveNav(observedSections[observedSections.length - 1].id);
       return;
@@ -404,6 +439,7 @@
   }
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('resize', updateScrollState, { passive: true });
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', function () {
@@ -483,6 +519,33 @@
 
   bindCopyButton(copyEmailBtn);
   bindCopyButton(copyGithubBtn);
+
+  // Hızlı Mesaj Gönder (Gmail taslağı oluşturur)
+  if (quickMsgForm) {
+    quickMsgForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const dict = TRANSLATIONS[currentLang];
+      const sender = msgSenderInput ? msgSenderInput.value.trim() : '';
+      const subjectRaw = msgSubjectInput ? msgSubjectInput.value.trim() : '';
+      const bodyRaw = msgBodyInput ? msgBodyInput.value.trim() : '';
+
+      const subject = subjectRaw || dict.msgDefaultSubject;
+      const bodyParts = [];
+      if (sender) {
+        bodyParts.push(dict.msgSenderLabel + ': ' + sender);
+      }
+      if (bodyRaw) {
+        bodyParts.push(bodyRaw);
+      }
+
+      const gmailUrl =
+        'https://mail.google.com/mail/?view=cm&fs=1&to=eminefettah80@gmail.com' +
+        '&su=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(bodyParts.join('\n\n'));
+
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
 
   // Sertifika ve belge önizleme penceresi
   let lastTrigger = null;

@@ -1019,6 +1019,83 @@ body {
   word-break: break-word;
 }
 
+/* Hızlı Mesaj Kutusu */
+.quick-msg-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-msg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-msg-header h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quick-msg-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.quick-msg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-msg-input,
+.quick-msg-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-sheet);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-msg-input::placeholder,
+.quick-msg-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.quick-msg-input:focus,
+.quick-msg-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.quick-msg-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.quick-msg-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quick-msg-submit {
+  padding: 9px 16px;
+}
+
 /* Yukarı Çık Düğmesi */
 .back-to-top {
   position: fixed;
@@ -1260,7 +1337,8 @@ body {
   .contact-grid,
   .certificates-grid,
   .skills-grid,
-  .highlights-strip {
+  .highlights-strip,
+  .quick-msg-row {
     grid-template-columns: 1fr;
   }
 

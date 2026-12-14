@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=21" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -711,6 +711,49 @@
               </button>
             </div>
           </div>
+
+          <!-- Hızlı Mesaj Kutusu -->
+          <form id="quick-message-form" class="quick-msg-box no-print" novalidate>
+            <div class="quick-msg-header">
+              <h3 data-i18n="quickMsgTitle">Hızlı Mesaj Gönder</h3>
+              <span class="quick-msg-note" data-i18n="quickMsgNote">Mesajınız Gmail taslağı olarak hazırlanır</span>
+            </div>
+            <div class="quick-msg-row">
+              <input
+                type="text"
+                id="msg-sender"
+                class="quick-msg-input"
+                placeholder="Adınız / Kurumunuz"
+                data-i18n-placeholder="msgSenderPlaceholder"
+                aria-label="Adınız veya Kurumunuz"
+              />
+              <input
+                type="text"
+                id="msg-subject"
+                class="quick-msg-input"
+                placeholder="Konu (örn. Staj / Gönüllülük)"
+                data-i18n-placeholder="msgSubjectPlaceholder"
+                aria-label="Konu"
+              />
+            </div>
+            <textarea
+              id="msg-body"
+              class="quick-msg-textarea"
+              rows="3"
+              placeholder="Mesajınızı buraya yazabilirsiniz..."
+              data-i18n-placeholder="msgBodyPlaceholder"
+              aria-label="Mesajınız"
+            ></textarea>
+            <div class="quick-msg-actions">
+              <button type="submit" class="action-btn print-btn quick-msg-submit">
+                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M22 2 11 13" />
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                </svg>
+                <span data-i18n="msgSendBtn">Gmail ile Gönder</span>
+              </button>
+            </div>
+          </form>
         </section>
       </main>
 
@@ -751,6 +794,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20" defer></script>
+  <script src="script.js?v=21" defer></script>
 </body>
 </html>
