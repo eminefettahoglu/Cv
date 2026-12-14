@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=18" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -29,6 +29,9 @@
   </script>
 </head>
 <body>
+  <!-- Üst Okuma İlerleme Çubuğu -->
+  <div id="scroll-progress" class="scroll-progress no-print" aria-hidden="true"></div>
+
   <!-- Etkileşimli Arka Plan Su / Dalga Efekti -->
   <canvas id="bg-waves" class="bg-waves no-print" aria-hidden="true"></canvas>
 
@@ -128,6 +131,18 @@
             </div>
             <button
               type="button"
+              id="toggle-all-btn"
+              class="action-btn action-btn-full"
+              aria-pressed="false"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m7 15 5 5 5-5" />
+                <path d="m7 9 5-5 5 5" />
+              </svg>
+              <span id="toggle-all-label" data-i18n="toggleAllOpen">Tüm Detayları Aç</span>
+            </button>
+            <button
+              type="button"
               id="print-btn"
               class="action-btn print-btn print-btn-full"
               onclick="window.print()"
@@ -177,6 +192,39 @@
             Mezuniyetimin ardından özellikle çocuk alanında çalışmalar yürüterek çocukların yaşamına ve toplumsal
             refaha anlamlı katkılar sağlamayı hedefliyorum.
           </p>
+          <div class="highlights-strip">
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <strong data-i18n="hl1Title">Çocuk Alanı Hedefi</strong>
+              <span data-i18n="hl1Desc">Mezuniyet sonrası çocuk refahı ve gelişimi odaklı çalışmalar</span>
+            </div>
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <strong data-i18n="hl2Title">Saha &amp; Gönüllülük</strong>
+              <span data-i18n="hl2Desc">Yeşilay ve okul rehberliği ile aktif toplumsal katkı</span>
+            </div>
+            <div class="highlight-card">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+              <strong data-i18n="hl3Title">4+ Belge &amp; Gelişim</strong>
+              <span data-i18n="hl3Desc">Alan seminerleri, kulüp organizasyonu ve çok yönlü beceriler</span>
+            </div>
+          </div>
         </section>
 
         <!-- Eğitim -->
@@ -702,6 +750,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=16" defer></script>
+  <script src="script.js?v=18" defer></script>
 </body>
 </html>
