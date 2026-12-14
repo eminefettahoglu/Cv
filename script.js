@@ -115,6 +115,7 @@
       copyEmail: 'Kopyala',
       copyEmailCopied: 'Kopyalandı!',
       copyEmailAria: 'E-posta adresini kopyala',
+      copyGithubAria: 'GitHub bağlantısını kopyala',
       footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
       modalDownload: 'İndir',
       modalFullSize: 'Tam Boyut',
@@ -238,6 +239,7 @@
       copyEmail: 'Copy',
       copyEmailCopied: 'Copied!',
       copyEmailAria: 'Copy email address',
+      copyGithubAria: 'Copy GitHub link',
       footerText: 'Emine Fettahoğlu · Personal CV Page',
       modalDownload: 'Download',
       modalFullSize: 'Full Size',
@@ -274,12 +276,12 @@
   const modalCounter = document.getElementById('cert-modal-counter');
   const modalCloseBtn = document.getElementById('cert-modal-close');
   const copyEmailBtn = document.getElementById('copy-email-btn');
+  const copyGithubBtn = document.getElementById('copy-github-btn');
   const certTriggers = Array.from(document.querySelectorAll('[data-cert-src]'));
 
   let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
   let activeCertKey = null;
   let activeCertIndex = -1;
-  let copyResetTimer = null;
 
   function syncThemeUI() {
     if (!themeToggleBtn || !themeLabel) return;
@@ -340,6 +342,13 @@
       copyEmailBtn.setAttribute('aria-label', dict.copyEmailAria);
       if (copyEmailBtn.classList.contains('is-copied')) {
         copyEmailBtn.textContent = dict.copyEmailCopied;
+      }
+    }
+
+    if (copyGithubBtn) {
+      copyGithubBtn.setAttribute('aria-label', dict.copyGithubAria);
+      if (copyGithubBtn.classList.contains('is-copied')) {
+        copyGithubBtn.textContent = dict.copyEmailCopied;
       }
     }
 
@@ -431,37 +440,29 @@
     });
   }
 
-  // E-posta tek tıkla kopyala
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', function () {
-      const email = 'eminefettah80@gmail.com';
+  // Tek tıkla kopyala (E-posta ve GitHub)
+  function bindCopyButton(btn) {
+    if (!btn) return;
+    let resetTimer = null;
+
+    btn.addEventListener('click', function () {
+      const textToCopy = btn.getAttribute('data-copy-text') || '';
+      if (!textToCopy) return;
+
       function showCopiedState() {
         const dict = TRANSLATIONS[currentLang];
-        copyEmailBtn.classList.add('is-copied');
-        copyEmailBtn.textContent = dict.copyEmailCopied;
-        if (copyResetTimer) clearTimeout(copyResetTimer);
-        copyResetTimer = setTimeout(function () {
-          copyEmailBtn.classList.remove('is-copied');
-          copyEmailBtn.textContent = TRANSLATIONS[currentLang].copyEmail;
+        btn.classList.add('is-copied');
+        btn.textContent = dict.copyEmailCopied;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = TRANSLATIONS[currentLang].copyEmail;
         }, 2000);
       }
 
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(email).then(showCopiedState).catch(function () {
-          const ta = document.createElement('textarea');
-          ta.value = email;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          showCopiedState();
-        });
-      } else {
+      function fallbackCopy() {
         const ta = document.createElement('textarea');
-        ta.value = email;
+        ta.value = textToCopy;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
@@ -471,8 +472,17 @@
         document.body.removeChild(ta);
         showCopiedState();
       }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(textToCopy).then(showCopiedState).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     });
   }
+
+  bindCopyButton(copyEmailBtn);
+  bindCopyButton(copyGithubBtn);
 
   // Sertifika ve belge önizleme penceresi
   let lastTrigger = null;
