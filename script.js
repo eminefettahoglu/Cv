@@ -160,6 +160,17 @@
     },
   };
 
+  const TAB_ORDER = [
+    { id: 'hakkimda', labelKey: 'navAbout' },
+    { id: 'egitim', labelKey: 'navEducation' },
+    { id: 'deneyim', labelKey: 'navExperience' },
+    { id: 'gonullulukler', labelKey: 'navVolunteering' },
+    { id: 'beceriler', labelKey: 'navCompetencies' },
+    { id: 'sertifikalar', labelKey: 'navCertificates' },
+    { id: 'yetenekler', labelKey: 'navSkills' },
+    { id: 'iletisim', labelKey: 'navContact' },
+  ];
+
   const root = document.documentElement;
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
@@ -168,8 +179,67 @@
   const printBtn = document.getElementById('print-btn');
   const levelDots = document.getElementById('lang-level-dots');
 
+  const tabButtons = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+  const tabPanels = Array.from(document.querySelectorAll('.tab-panel[data-panel]'));
+  const prevTabBtn = document.getElementById('prev-tab-btn');
+  const nextTabBtn = document.getElementById('next-tab-btn');
+  const prevTabLabel = document.getElementById('prev-tab-label');
+  const nextTabLabel = document.getElementById('next-tab-label');
+
+  const modal = document.getElementById('cert-modal');
+  const modalImg = document.getElementById('cert-modal-img');
+  const modalTitle = document.getElementById('cert-modal-title');
+  const modalMeta = document.getElementById('cert-modal-meta');
+  const modalOpenLink = document.getElementById('cert-modal-open');
+  const modalCloseBtn = document.getElementById('cert-modal-close');
+
   let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
+  let activeTabId = 'hakkimda';
   let activeCertKey = null;
+
+  function syncPager() {
+    if (!prevTabBtn || !nextTabBtn || !prevTabLabel || !nextTabLabel) return;
+    const dict = TRANSLATIONS[currentLang];
+    const idx = TAB_ORDER.findIndex(function (t) { return t.id === activeTabId; });
+
+    if (idx > 0) {
+      prevTabBtn.hidden = false;
+      prevTabBtn.setAttribute('data-target-tab', TAB_ORDER[idx - 1].id);
+      prevTabLabel.textContent = dict[TAB_ORDER[idx - 1].labelKey] || '';
+    } else {
+      prevTabBtn.hidden = true;
+    }
+
+    if (idx >= 0 && idx < TAB_ORDER.length - 1) {
+      nextTabBtn.hidden = false;
+      nextTabBtn.setAttribute('data-target-tab', TAB_ORDER[idx + 1].id);
+      nextTabLabel.textContent = dict[TAB_ORDER[idx + 1].labelKey] || '';
+    } else {
+      nextTabBtn.hidden = true;
+    }
+  }
+
+  function setActiveTab(tabId, updateHash) {
+    const exists = TAB_ORDER.some(function (t) { return t.id === tabId; });
+    activeTabId = exists ? tabId : 'hakkimda';
+
+    tabButtons.forEach(function (btn) {
+      const isMatch = btn.getAttribute('data-tab') === activeTabId;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    tabPanels.forEach(function (panel) {
+      const isMatch = panel.getAttribute('data-panel') === activeTabId;
+      panel.classList.toggle('is-active', isMatch);
+    });
+
+    if (updateHash && window.history && typeof window.history.replaceState === 'function') {
+      window.history.replaceState(null, '', '#' + activeTabId);
+    }
+
+    syncPager();
+  }
 
   function syncThemeUI() {
     if (!themeToggleBtn || !themeLabel) return;
@@ -225,7 +295,35 @@
     }
 
     syncThemeUI();
+    syncPager();
   }
+
+  // Sekme tıklamaları
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const target = btn.getAttribute('data-tab');
+      if (target) setActiveTab(target, true);
+    });
+  });
+
+  if (prevTabBtn) {
+    prevTabBtn.addEventListener('click', function () {
+      const target = prevTabBtn.getAttribute('data-target-tab');
+      if (target) setActiveTab(target, true);
+    });
+  }
+
+  if (nextTabBtn) {
+    nextTabBtn.addEventListener('click', function () {
+      const target = nextTabBtn.getAttribute('data-target-tab');
+      if (target) setActiveTab(target, true);
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    const hashTab = window.location.hash.replace('#', '');
+    if (hashTab) setActiveTab(hashTab, false);
+  });
 
   // Tema düğmesi
   if (themeToggleBtn) {
@@ -257,13 +355,6 @@
   }
 
   // Sertifika ve belge önizleme penceresi
-  const modal = document.getElementById('cert-modal');
-  const modalImg = document.getElementById('cert-modal-img');
-  const modalTitle = document.getElementById('cert-modal-title');
-  const modalMeta = document.getElementById('cert-modal-meta');
-  const modalOpenLink = document.getElementById('cert-modal-open');
-  const modalCloseBtn = document.getElementById('cert-modal-close');
-
   let lastTrigger = null;
 
   function openModal(trigger) {
@@ -324,6 +415,8 @@
     });
   }
 
-  // Sayfa yüklenince kayıtlı dili uygula
+  // Başlangıç durumu: URL hash varsa o sekmeyi aç, yoksa Hakkımda
+  const initialHash = window.location.hash ? window.location.hash.replace('#', '') : '';
+  setActiveTab(initialHash || 'hakkimda', false);
   applyLanguage(currentLang);
 })();
