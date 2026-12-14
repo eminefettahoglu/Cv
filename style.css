@@ -1,8 +1,9 @@
 :root {
   --bg-page: #f4f7ff;
-  --bg-sheet: rgba(255, 255, 255, 0.94);
-  --bg-soft: #f0f4ff;
-  --bg-nav: rgba(255, 255, 255, 0.86);
+  --bg-sheet: rgba(255, 255, 255, 0.80);
+  --bg-modal: #ffffff;
+  --bg-soft: rgba(240, 244, 255, 0.76);
+  --bg-nav: rgba(255, 255, 255, 0.78);
   --border-soft: #dce3f8;
   --border-strong: #c1cdf2;
 
@@ -33,9 +34,10 @@
 
 :root[data-theme="dark"] {
   --bg-page: #0b0e1a;
-  --bg-sheet: rgba(19, 24, 43, 0.92);
-  --bg-soft: #1b223b;
-  --bg-nav: rgba(19, 24, 43, 0.86);
+  --bg-sheet: rgba(19, 24, 43, 0.78);
+  --bg-modal: #13182b;
+  --bg-soft: rgba(27, 34, 59, 0.74);
+  --bg-nav: rgba(19, 24, 43, 0.78);
   --border-soft: #2b3559;
   --border-strong: #3c4a7a;
 
@@ -117,7 +119,8 @@ body {
 
 .profile-card {
   background-color: var(--bg-sheet);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
@@ -370,7 +373,8 @@ body {
 .section-card {
   scroll-margin-top: 84px;
   background-color: var(--bg-sheet);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
@@ -480,13 +484,13 @@ body {
 }
 
 .vol-list {
-  margin: 8px 0 0;
+  margin: 0;
   padding-left: 20px;
   color: var(--text-secondary);
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .vol-list li::marker {
@@ -805,23 +809,75 @@ body {
 }
 
 .contact-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-soft);
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-card-single {
   display: flex;
   flex-direction: column;
   gap: 3px;
   padding: 15px 18px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-soft);
-  background-color: var(--bg-soft);
   text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-card-email {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+}
+
+.contact-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
 }
 
 .contact-card:hover,
-.contact-card:focus-visible {
+.contact-card:focus-within {
   transform: translateY(-2px);
   border-color: var(--accent-border);
   background-color: var(--accent-hover);
+}
+
+.contact-card-single:focus-visible,
+.contact-card-link:focus-visible {
   outline: none;
+}
+
+.copy-email-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background-color: var(--bg-modal);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-email-btn:hover,
+.copy-email-btn:focus-visible {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  outline: none;
+}
+
+.copy-email-btn.is-copied {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .contact-label {
@@ -908,7 +964,7 @@ body {
   max-height: 92vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-sheet);
+  background-color: var(--bg-modal);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-panel);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
@@ -940,8 +996,36 @@ body {
 .cert-modal-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.cert-modal-counter {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 3px;
+}
+
+.cert-modal-nav {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background-color: var(--bg-soft);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cert-modal-nav:hover,
+.cert-modal-nav:focus-visible {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  outline: none;
 }
 
 .cert-modal-link {

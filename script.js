@@ -39,14 +39,14 @@
         'Muhasebe ve Finansman Stajı (1 Yıl) kapsamında günlük evrak takibi, belge arşivleme ve veri düzenleme süreçlerinde aktif olarak görev aldım. İş akışlarının düzenli ilerlemesine destek olurken ekip içi iletişim, sorumluluk bilinci ve zaman yönetimi konularında önemli iş tecrübesi edindim.',
       volunteeringTitle: 'Gönüllülükler',
       volOrg: 'Yeşilay',
-      volRole: 'Gönüllü',
+      volRole: '2026 · Gönüllü',
       volItem1: 'Ergenlik çağındaki öğrencilere yönelik madde bağımlılığıyla mücadele temalı tiyatro etkinliklerinde görev alınması',
       volItem2: 'Ev hanımlarına yönelik düzenlenen karakalem resim eğitimi etkinliklerine destek verilmesi',
       volItem3: 'Başakşehir Borsa MESEM öğrencileri için bilgilendirici sinema gösterimi, piknik ve açık hava takım oyunu eşliğinde farkındalık etkinlikleri',
       volItem4: 'Anaokulu öğrencilerine yönelik “Sağlıklı ve Sağlıksız Yiyecekler” farkındalık etkinliğinin gerçekleştirilmesi',
       volItem5: 'Etnospor Kültür Festivali kapsamında Yeşilay bilgilendirme ve tanıtım standında gönüllü olarak görev alınması',
       volSchoolTitle: 'Okul Tanıtım ve Rehberlik Gönüllülüğü',
-      volSchoolTag: 'Lise Dönemi',
+      volSchoolTag: '2025 · Lise Dönemi',
       volSchoolDesc:
         'Lise öğrenimim sırasında otizm ve Down sendromlu öğrencilere okulu gezdirip birimlerin tanıtımını yaparak okul ortamına uyum süreçlerine destek oldum.',
       competenciesTitle: 'Beceriler',
@@ -106,8 +106,14 @@
         'Küçüklüğümden beri bilgisayara ve dijital dünyaya karşı büyük bir ilgim var; özellikle bilgisayar oyunları, oyunların görsel dünyaları ve etkileşimli yapıları en çok ilgimi çeken alanlar arasında yer alıyor. Teknolojiyi keşfetmekten ve dijital ortamlarda üretken vakit geçirmekten keyif alıyorum.',
       contactTitle: 'İletişim',
       contactEmail: 'E-posta',
+      copyEmail: 'Kopyala',
+      copyEmailCopied: 'Kopyalandı!',
+      copyEmailAria: 'E-posta adresini kopyala',
       footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
+      modalDownload: 'İndir',
       modalFullSize: 'Tam Boyut',
+      modalPrevAria: 'Önceki belge',
+      modalNextAria: 'Sonraki belge',
       modalCloseAria: 'Önizlemeyi kapat',
       backToTopAria: 'Yukarı çık',
     },
@@ -150,14 +156,14 @@
         'During my 1-year Accounting and Finance Internship, I actively assisted with daily document tracking, filing, and data organization processes. While supporting smooth workflows, I gained valuable workplace experience in internal team communication, accountability, and time management.',
       volunteeringTitle: 'Volunteering',
       volOrg: 'Turkish Green Crescent (Yeşilay)',
-      volRole: 'Volunteer',
+      volRole: '2026 · Volunteer',
       volItem1: 'Supporting substance-addiction awareness theater activities for adolescent students',
       volItem2: 'Assisting in charcoal drawing workshops organized for homemakers',
       volItem3: 'Awareness activities including educational film screenings, picnics, and outdoor team games for Başakşehir Borsa MESEM students',
       volItem4: 'Conducting a “Healthy and Unhealthy Foods” awareness activity for kindergarten students',
       volItem5: 'Volunteering at the Yeşilay awareness and information booth during the Ethnosport Cultural Festival',
       volSchoolTitle: 'School Orientation & Peer Guidance Volunteering',
-      volSchoolTag: 'High School',
+      volSchoolTag: '2025 · High School',
       volSchoolDesc:
         'During high school, I guided students with autism and Down syndrome on campus tours, introducing school units and supporting their orientation to the school environment.',
       competenciesTitle: 'Skills',
@@ -217,8 +223,14 @@
         'Since childhood, I have been deeply interested in computers and the digital world, with a particular curiosity for video games, their visual worlds, and interactive mechanics. I enjoy exploring technology and spending creative time in digital environments.',
       contactTitle: 'Contact',
       contactEmail: 'Email',
+      copyEmail: 'Copy',
+      copyEmailCopied: 'Copied!',
+      copyEmailAria: 'Copy email address',
       footerText: 'Emine Fettahoğlu · Personal CV Page',
+      modalDownload: 'Download',
       modalFullSize: 'Full Size',
+      modalPrevAria: 'Previous certificate',
+      modalNextAria: 'Next certificate',
       modalCloseAria: 'Close preview',
       backToTopAria: 'Back to top',
     },
@@ -243,11 +255,19 @@
   const modalImg = document.getElementById('cert-modal-img');
   const modalTitle = document.getElementById('cert-modal-title');
   const modalMeta = document.getElementById('cert-modal-meta');
+  const modalDownloadLink = document.getElementById('cert-modal-download');
   const modalOpenLink = document.getElementById('cert-modal-open');
+  const modalPrevBtn = document.getElementById('cert-modal-prev');
+  const modalNextBtn = document.getElementById('cert-modal-next');
+  const modalCounter = document.getElementById('cert-modal-counter');
   const modalCloseBtn = document.getElementById('cert-modal-close');
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const certTriggers = Array.from(document.querySelectorAll('[data-cert-src]'));
 
   let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
   let activeCertKey = null;
+  let activeCertIndex = -1;
+  let copyResetTimer = null;
 
   function syncThemeUI() {
     if (!themeToggleBtn || !themeLabel) return;
@@ -294,6 +314,21 @@
 
     if (modalCloseBtn) {
       modalCloseBtn.setAttribute('aria-label', dict.modalCloseAria);
+    }
+
+    if (modalPrevBtn) {
+      modalPrevBtn.setAttribute('aria-label', dict.modalPrevAria);
+    }
+
+    if (modalNextBtn) {
+      modalNextBtn.setAttribute('aria-label', dict.modalNextAria);
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.setAttribute('aria-label', dict.copyEmailAria);
+      if (copyEmailBtn.classList.contains('is-copied')) {
+        copyEmailBtn.textContent = dict.copyEmailCopied;
+      }
     }
 
     if (backToTopBtn) {
@@ -384,11 +419,56 @@
     });
   }
 
+  // E-posta tek tıkla kopyala
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      const email = 'eminefettah80@gmail.com';
+      function showCopiedState() {
+        const dict = TRANSLATIONS[currentLang];
+        copyEmailBtn.classList.add('is-copied');
+        copyEmailBtn.textContent = dict.copyEmailCopied;
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(function () {
+          copyEmailBtn.classList.remove('is-copied');
+          copyEmailBtn.textContent = TRANSLATIONS[currentLang].copyEmail;
+        }, 2000);
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(email).then(showCopiedState).catch(function () {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showCopiedState();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showCopiedState();
+      }
+    });
+  }
+
   // Sertifika ve belge önizleme penceresi
   let lastTrigger = null;
 
-  function openModal(trigger) {
-    if (!modal || !modalImg || !modalTitle || !modalMeta || !modalOpenLink || !modalCloseBtn) return;
+  function renderCertByIndex(index) {
+    if (!modal || !modalImg || !modalTitle || !modalMeta || !modalOpenLink || certTriggers.length === 0) return;
+    const safeIndex = (index + certTriggers.length) % certTriggers.length;
+    const trigger = certTriggers[safeIndex];
     const src = trigger.getAttribute('data-cert-src');
     const certKey = trigger.getAttribute('data-cert-key');
     if (!src || !certKey) return;
@@ -396,14 +476,30 @@
     const dict = TRANSLATIONS[currentLang];
     const title = dict[certKey + 'Title'] || '';
     const meta = dict[certKey + 'Meta'] || '';
+    const cleanFileName = src.split('?')[0].split('/').pop() || 'belge.jpg';
 
-    lastTrigger = trigger;
+    activeCertIndex = safeIndex;
     activeCertKey = certKey;
     modalImg.src = src;
     modalImg.alt = title;
     modalTitle.textContent = title;
     modalMeta.textContent = meta;
     modalOpenLink.href = src;
+
+    if (modalDownloadLink) {
+      modalDownloadLink.href = src;
+      modalDownloadLink.setAttribute('download', cleanFileName);
+    }
+
+    if (modalCounter) {
+      modalCounter.textContent = (safeIndex + 1) + ' / ' + certTriggers.length;
+    }
+  }
+
+  function openModal(trigger, index) {
+    if (!modal || !modalCloseBtn) return;
+    lastTrigger = trigger;
+    renderCertByIndex(index);
 
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
@@ -417,17 +513,30 @@
     modal.setAttribute('aria-hidden', 'true');
     modalImg.src = '';
     activeCertKey = null;
+    activeCertIndex = -1;
     document.body.style.overflow = '';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
   }
 
-  document.querySelectorAll('[data-cert-src]').forEach(function (btn) {
+  certTriggers.forEach(function (btn, idx) {
     btn.addEventListener('click', function () {
-      openModal(btn);
+      openModal(btn, idx);
     });
   });
+
+  if (modalPrevBtn) {
+    modalPrevBtn.addEventListener('click', function () {
+      if (activeCertIndex >= 0) renderCertByIndex(activeCertIndex - 1);
+    });
+  }
+
+  if (modalNextBtn) {
+    modalNextBtn.addEventListener('click', function () {
+      if (activeCertIndex >= 0) renderCertByIndex(activeCertIndex + 1);
+    });
+  }
 
   if (modalCloseBtn && modal) {
     modalCloseBtn.addEventListener('click', closeModal);
@@ -439,8 +548,13 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !modal.hidden) {
+      if (modal.hidden) return;
+      if (event.key === 'Escape') {
         closeModal();
+      } else if (event.key === 'ArrowLeft' && activeCertIndex >= 0) {
+        renderCertByIndex(activeCertIndex - 1);
+      } else if (event.key === 'ArrowRight' && activeCertIndex >= 0) {
+        renderCertByIndex(activeCertIndex + 1);
       }
     });
   }

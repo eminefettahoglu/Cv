@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -276,27 +276,55 @@
             </span>
             <h2 data-i18n="volunteeringTitle">Gönüllülükler</h2>
           </div>
-          <div class="formal-list">
-            <article class="timeline-item">
-              <div class="timeline-top">
-                <h3 data-i18n="volOrg">Yeşilay</h3>
-                <span class="pill" data-i18n="volRole">Gönüllü</span>
+          <div class="accordion-list">
+            <article class="expand-card">
+              <button
+                type="button"
+                class="expand-trigger"
+                aria-expanded="false"
+                aria-controls="vol-detail-yesilay"
+              >
+                <span class="expand-title-wrap">
+                  <span class="expand-title" data-i18n="volOrg">Yeşilay</span>
+                </span>
+                <span class="expand-right">
+                  <span class="pill" data-i18n="volRole">2026 · Gönüllü</span>
+                  <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="vol-detail-yesilay" class="expand-body" hidden>
+                <ul class="vol-list">
+                  <li data-i18n="volItem1">Ergenlik çağındaki öğrencilere yönelik madde bağımlılığıyla mücadele temalı tiyatro etkinliklerinde görev alınması</li>
+                  <li data-i18n="volItem2">Ev hanımlarına yönelik düzenlenen karakalem resim eğitimi etkinliklerine destek verilmesi</li>
+                  <li data-i18n="volItem3">Başakşehir Borsa MESEM öğrencileri için bilgilendirici sinema gösterimi, piknik ve açık hava takım oyunu eşliğinde farkındalık etkinlikleri</li>
+                  <li data-i18n="volItem4">Anaokulu öğrencilerine yönelik “Sağlıklı ve Sağlıksız Yiyecekler” farkındalık etkinliğinin gerçekleştirilmesi</li>
+                  <li data-i18n="volItem5">Etnospor Kültür Festivali kapsamında Yeşilay bilgilendirme ve tanıtım standında gönüllü olarak görev alınması</li>
+                </ul>
               </div>
-              <ul class="vol-list">
-                <li data-i18n="volItem1">Ergenlik çağındaki öğrencilere yönelik madde bağımlılığıyla mücadele temalı tiyatro etkinliklerinde görev alınması</li>
-                <li data-i18n="volItem2">Ev hanımlarına yönelik düzenlenen karakalem resim eğitimi etkinliklerine destek verilmesi</li>
-                <li data-i18n="volItem3">Başakşehir Borsa MESEM öğrencileri için bilgilendirici sinema gösterimi, piknik ve açık hava takım oyunu eşliğinde farkındalık etkinlikleri</li>
-                <li data-i18n="volItem4">Anaokulu öğrencilerine yönelik “Sağlıklı ve Sağlıksız Yiyecekler” farkındalık etkinliğinin gerçekleştirilmesi</li>
-                <li data-i18n="volItem5">Etnospor Kültür Festivali kapsamında Yeşilay bilgilendirme ve tanıtım standında gönüllü olarak görev alınması</li>
-              </ul>
             </article>
 
-            <article class="timeline-item">
-              <div class="timeline-top">
-                <h3 data-i18n="volSchoolTitle">Okul Tanıtım ve Rehberlik Gönüllülüğü</h3>
-                <span class="pill pill-warm" data-i18n="volSchoolTag">Lise Dönemi</span>
+            <article class="expand-card">
+              <button
+                type="button"
+                class="expand-trigger"
+                aria-expanded="false"
+                aria-controls="vol-detail-school"
+              >
+                <span class="expand-title-wrap">
+                  <span class="expand-title" data-i18n="volSchoolTitle">Okul Tanıtım ve Rehberlik Gönüllülüğü</span>
+                </span>
+                <span class="expand-right">
+                  <span class="pill pill-warm" data-i18n="volSchoolTag">2025 · Lise Dönemi</span>
+                  <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="vol-detail-school" class="expand-body" hidden>
+                <p data-i18n="volSchoolDesc">Lise öğrenimim sırasında otizm ve Down sendromlu öğrencilere okulu gezdirip birimlerin tanıtımını yaparak okul ortamına uyum süreçlerine destek oldum.</p>
               </div>
-              <p class="timeline-subtitle" data-i18n="volSchoolDesc">Lise öğrenimim sırasında otizm ve Down sendromlu öğrencilere okulu gezdirip birimlerin tanıtımını yaparak okul ortamına uyum süreçlerine destek oldum.</p>
             </article>
           </div>
         </section>
@@ -604,17 +632,28 @@
             <h2 data-i18n="contactTitle">İletişim</h2>
           </div>
           <div class="contact-grid">
+            <div class="contact-card contact-card-email">
+              <a
+                class="contact-card-link"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=eminefettah80@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-label" data-i18n="contactEmail">E-posta</span>
+                <span class="contact-value">eminefettah80@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                id="copy-email-btn"
+                class="copy-email-btn no-print"
+                data-i18n="copyEmail"
+                aria-label="E-posta adresini kopyala"
+              >
+                Kopyala
+              </button>
+            </div>
             <a
-              class="contact-card"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=eminefettah80@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="contact-label" data-i18n="contactEmail">E-posta</span>
-              <span class="contact-value">eminefettah80@gmail.com</span>
-            </a>
-            <a
-              class="contact-card"
+              class="contact-card contact-card-single"
               href="https://github.com/eminefettahoglu"
               target="_blank"
               rel="noopener noreferrer"
@@ -649,6 +688,10 @@
           <p id="cert-modal-meta"></p>
         </div>
         <div class="cert-modal-controls">
+          <button type="button" id="cert-modal-prev" class="cert-modal-nav" aria-label="Önceki belge">&larr;</button>
+          <span id="cert-modal-counter" class="cert-modal-counter">1 / 4</span>
+          <button type="button" id="cert-modal-next" class="cert-modal-nav" aria-label="Sonraki belge">&rarr;</button>
+          <a id="cert-modal-download" class="cert-modal-link" href="#" download data-i18n="modalDownload">İndir</a>
           <a id="cert-modal-open" class="cert-modal-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modalFullSize">Tam Boyut</a>
           <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Önizlemeyi kapat">&times;</button>
         </div>
@@ -659,6 +702,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=15" defer></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 </html>
