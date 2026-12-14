@@ -78,6 +78,7 @@
       footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
       modalFullSize: 'Tam Boyut',
       modalCloseAria: 'Önizlemeyi kapat',
+      backToTopAria: 'Yukarı çık',
     },
     en: {
       pageTitle: 'Emine Fettahoğlu — Personal CV',
@@ -157,19 +158,9 @@
       footerText: 'Emine Fettahoğlu · Personal CV Page',
       modalFullSize: 'Full Size',
       modalCloseAria: 'Close preview',
+      backToTopAria: 'Back to top',
     },
   };
-
-  const TAB_ORDER = [
-    { id: 'hakkimda', labelKey: 'navAbout' },
-    { id: 'egitim', labelKey: 'navEducation' },
-    { id: 'deneyim', labelKey: 'navExperience' },
-    { id: 'gonullulukler', labelKey: 'navVolunteering' },
-    { id: 'beceriler', labelKey: 'navCompetencies' },
-    { id: 'sertifikalar', labelKey: 'navCertificates' },
-    { id: 'yetenekler', labelKey: 'navSkills' },
-    { id: 'iletisim', labelKey: 'navContact' },
-  ];
 
   const root = document.documentElement;
   const themeToggleBtn = document.getElementById('theme-toggle');
@@ -178,13 +169,13 @@
   const langLabel = document.getElementById('lang-label');
   const printBtn = document.getElementById('print-btn');
   const levelDots = document.getElementById('lang-level-dots');
-
-  const tabButtons = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
-  const tabPanels = Array.from(document.querySelectorAll('.tab-panel[data-panel]'));
-  const prevTabBtn = document.getElementById('prev-tab-btn');
-  const nextTabBtn = document.getElementById('next-tab-btn');
-  const prevTabLabel = document.getElementById('prev-tab-label');
-  const nextTabLabel = document.getElementById('next-tab-label');
+  const backToTopBtn = document.getElementById('back-to-top');
+  const navLinks = Array.from(document.querySelectorAll('.nav-pill[data-section]'));
+  const observedSections = navLinks
+    .map(function (link) {
+      return document.getElementById(link.getAttribute('data-section'));
+    })
+    .filter(Boolean);
 
   const modal = document.getElementById('cert-modal');
   const modalImg = document.getElementById('cert-modal-img');
@@ -194,52 +185,7 @@
   const modalCloseBtn = document.getElementById('cert-modal-close');
 
   let currentLang = root.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
-  let activeTabId = 'hakkimda';
   let activeCertKey = null;
-
-  function syncPager() {
-    if (!prevTabBtn || !nextTabBtn || !prevTabLabel || !nextTabLabel) return;
-    const dict = TRANSLATIONS[currentLang];
-    const idx = TAB_ORDER.findIndex(function (t) { return t.id === activeTabId; });
-
-    if (idx > 0) {
-      prevTabBtn.hidden = false;
-      prevTabBtn.setAttribute('data-target-tab', TAB_ORDER[idx - 1].id);
-      prevTabLabel.textContent = dict[TAB_ORDER[idx - 1].labelKey] || '';
-    } else {
-      prevTabBtn.hidden = true;
-    }
-
-    if (idx >= 0 && idx < TAB_ORDER.length - 1) {
-      nextTabBtn.hidden = false;
-      nextTabBtn.setAttribute('data-target-tab', TAB_ORDER[idx + 1].id);
-      nextTabLabel.textContent = dict[TAB_ORDER[idx + 1].labelKey] || '';
-    } else {
-      nextTabBtn.hidden = true;
-    }
-  }
-
-  function setActiveTab(tabId, updateHash) {
-    const exists = TAB_ORDER.some(function (t) { return t.id === tabId; });
-    activeTabId = exists ? tabId : 'hakkimda';
-
-    tabButtons.forEach(function (btn) {
-      const isMatch = btn.getAttribute('data-tab') === activeTabId;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-selected', String(isMatch));
-    });
-
-    tabPanels.forEach(function (panel) {
-      const isMatch = panel.getAttribute('data-panel') === activeTabId;
-      panel.classList.toggle('is-active', isMatch);
-    });
-
-    if (updateHash && window.history && typeof window.history.replaceState === 'function') {
-      window.history.replaceState(null, '', '#' + activeTabId);
-    }
-
-    syncPager();
-  }
 
   function syncThemeUI() {
     if (!themeToggleBtn || !themeLabel) return;
@@ -288,6 +234,10 @@
       modalCloseBtn.setAttribute('aria-label', dict.modalCloseAria);
     }
 
+    if (backToTopBtn) {
+      backToTopBtn.setAttribute('aria-label', dict.backToTopAria);
+    }
+
     if (activeCertKey && modal && !modal.hidden) {
       modalTitle.textContent = dict[activeCertKey + 'Title'] || '';
       modalMeta.textContent = dict[activeCertKey + 'Meta'] || '';
@@ -295,35 +245,53 @@
     }
 
     syncThemeUI();
-    syncPager();
   }
 
-  // Sekme tıklamaları
-  tabButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const target = btn.getAttribute('data-tab');
-      if (target) setActiveTab(target, true);
+  // Aktif bölüm takibi (Scroll-Spy)
+  function setActiveNav(sectionId) {
+    navLinks.forEach(function (link) {
+      link.classList.toggle('is-active', link.getAttribute('data-section') === sectionId);
+    });
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      const id = link.getAttribute('data-section');
+      if (id) setActiveNav(id);
     });
   });
 
-  if (prevTabBtn) {
-    prevTabBtn.addEventListener('click', function () {
-      const target = prevTabBtn.getAttribute('data-target-tab');
-      if (target) setActiveTab(target, true);
-    });
+  function updateScrollState() {
+    if (backToTopBtn) {
+      backToTopBtn.hidden = window.scrollY < 320;
+    }
+
+    if (observedSections.length === 0) return;
+
+    const scrollBottom = window.innerHeight + window.scrollY;
+    const docHeight = document.documentElement.scrollHeight;
+    if (scrollBottom >= docHeight - 24) {
+      setActiveNav(observedSections[observedSections.length - 1].id);
+      return;
+    }
+
+    const offset = 150;
+    let currentId = observedSections[0].id;
+    for (let i = 0; i < observedSections.length; i++) {
+      if (observedSections[i].getBoundingClientRect().top <= offset) {
+        currentId = observedSections[i].id;
+      }
+    }
+    setActiveNav(currentId);
   }
 
-  if (nextTabBtn) {
-    nextTabBtn.addEventListener('click', function () {
-      const target = nextTabBtn.getAttribute('data-target-tab');
-      if (target) setActiveTab(target, true);
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
-
-  window.addEventListener('hashchange', function () {
-    const hashTab = window.location.hash.replace('#', '');
-    if (hashTab) setActiveTab(hashTab, false);
-  });
 
   // Tema düğmesi
   if (themeToggleBtn) {
@@ -415,8 +383,6 @@
     });
   }
 
-  // Başlangıç durumu: URL hash varsa o sekmeyi aç, yoksa Hakkımda
-  const initialHash = window.location.hash ? window.location.hash.replace('#', '') : '';
-  setActiveTab(initialHash || 'hakkimda', false);
   applyLanguage(currentLang);
+  updateScrollState();
 })();
