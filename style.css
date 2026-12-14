@@ -1,8 +1,8 @@
 :root {
   --bg-page: #f4f7ff;
-  --bg-sheet: #ffffff;
+  --bg-sheet: rgba(255, 255, 255, 0.94);
   --bg-soft: #f0f4ff;
-  --bg-nav: rgba(255, 255, 255, 0.88);
+  --bg-nav: rgba(255, 255, 255, 0.86);
   --border-soft: #dce3f8;
   --border-strong: #c1cdf2;
 
@@ -33,9 +33,9 @@
 
 :root[data-theme="dark"] {
   --bg-page: #0b0e1a;
-  --bg-sheet: #13182b;
+  --bg-sheet: rgba(19, 24, 43, 0.92);
   --bg-soft: #1b223b;
-  --bg-nav: rgba(19, 24, 43, 0.88);
+  --bg-nav: rgba(19, 24, 43, 0.86);
   --border-soft: #2b3559;
   --border-strong: #3c4a7a;
 
@@ -86,8 +86,20 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Etkileşimli Arka Plan Su & Dalga Kanvası */
+.bg-waves {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* Ana İki Sütunlu Yerleşim */
 .app-shell {
+  position: relative;
+  z-index: 1;
   max-width: 1140px;
   margin: 0 auto;
   padding: 28px 20px 54px;
@@ -105,6 +117,7 @@ body {
 
 .profile-card {
   background-color: var(--bg-sheet);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
@@ -357,11 +370,12 @@ body {
 .section-card {
   scroll-margin-top: 84px;
   background-color: var(--bg-sheet);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
   padding: 26px 28px;
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .section-card:hover {
@@ -422,7 +436,7 @@ body {
   line-height: 1.75;
 }
 
-/* Liste Satırları (Eğitim, Deneyim, Gönüllülükler) */
+/* Liste Satırları (Eğitim, Gönüllülükler) */
 .formal-list {
   display: flex;
   flex-direction: column;
@@ -433,8 +447,8 @@ body {
 }
 
 .timeline-item + .timeline-item {
-  margin-top: 15px;
-  padding-top: 15px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px dashed var(--border-soft);
 }
 
@@ -444,7 +458,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .timeline-top:last-child {
@@ -462,12 +476,21 @@ body {
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.92rem;
+  line-height: 1.6;
 }
 
-.timeline-desc {
-  margin: 5px 0 0;
-  color: var(--text-muted);
-  font-size: 0.87rem;
+.vol-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 0.91rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vol-list li::marker {
+  color: var(--accent);
 }
 
 .pill {
@@ -487,7 +510,13 @@ body {
   color: var(--warm-text);
 }
 
-/* Beceriler */
+/* Ortak Açılır Kart Sistemi (Deneyim, Beceriler, İlgi Alanları) */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,7 +524,7 @@ body {
   align-items: start;
 }
 
-.skill-item {
+.expand-card {
   background-color: var(--bg-soft);
   border: 1px solid var(--border-soft);
   border-left: 4px solid var(--accent);
@@ -504,12 +533,12 @@ body {
   transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.skill-item:hover {
+.expand-card:hover {
   transform: translateY(-1px);
   border-color: var(--accent-border);
 }
 
-.skill-item.is-open {
+.expand-card.is-open {
   border-color: var(--accent-border);
   box-shadow: 0 8px 22px rgba(59, 82, 189, 0.1);
 }
@@ -519,7 +548,7 @@ body {
   border-left-color: var(--accent-orange);
 }
 
-.skill-trigger {
+.expand-trigger {
   width: 100%;
   display: flex;
   align-items: center;
@@ -534,26 +563,42 @@ body {
   transition: background-color 0.2s ease;
 }
 
-.skill-trigger:hover,
-.skill-trigger:focus-visible {
+.expand-trigger:hover,
+.expand-trigger:focus-visible {
   background-color: var(--accent-hover);
   outline: none;
 }
 
-.skill-trigger-right {
+.expand-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.interest-inline-icon {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.expand-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.expand-right {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
 
-.skill-name {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.skill-chevron {
+.expand-chevron {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2.2;
@@ -563,22 +608,22 @@ body {
   transition: transform 0.22s ease;
 }
 
-.skill-item.is-open .skill-chevron {
+.expand-card.is-open .expand-chevron {
   transform: rotate(180deg);
 }
 
-.skill-details {
+.expand-body {
   padding: 12px 15px 14px;
   border-top: 1px solid var(--border-soft);
   background-color: var(--bg-sheet);
-  animation: skillReveal 0.18s ease-out;
+  animation: expandReveal 0.18s ease-out;
 }
 
-.skill-details[hidden] {
+.expand-body[hidden] {
   display: none;
 }
 
-@keyframes skillReveal {
+@keyframes expandReveal {
   from {
     opacity: 0;
     transform: translateY(-4px);
@@ -589,7 +634,7 @@ body {
   }
 }
 
-.skill-source {
+.expand-source {
   display: inline-block;
   margin-bottom: 6px;
   padding: 2px 9px;
@@ -600,10 +645,10 @@ body {
   font-weight: 700;
 }
 
-.skill-details p {
+.expand-body p {
   margin: 0;
-  font-size: 0.87rem;
-  line-height: 1.58;
+  font-size: 0.88rem;
+  line-height: 1.62;
   color: var(--text-secondary);
 }
 
@@ -613,6 +658,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
 }
 
 .soft-box {
@@ -659,46 +705,14 @@ body {
   background: var(--accent-gradient);
 }
 
-/* İlgi Alanları */
-.interests-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.interest-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-sheet);
-  border: 1px solid var(--accent-border);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.interest-chip svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Sertifikalar ve Belgeler */
+/* Sertifikalar ve Belgeler (Önizlemesiz, tıklanınca açılan kartlar) */
 .certificates-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .cert-card {
-  display: flex;
-  flex-direction: column;
   background-color: var(--bg-soft);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-card);
@@ -707,60 +721,38 @@ body {
 }
 
 .cert-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--accent-border);
   box-shadow: var(--shadow-hover);
 }
 
-.cert-thumb-btn {
-  display: block;
-  width: 100%;
-  aspect-ratio: 10 / 7;
-  padding: 8px;
-  border: none;
-  border-bottom: 1px solid var(--border-soft);
-  background-color: #ffffff;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-:root[data-theme="dark"] .cert-thumb-btn {
-  background-color: #0b0e1a;
-}
-
-.cert-thumb-btn img {
+.cert-card-trigger {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  display: block;
-  border-radius: 6px;
-  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 16px 18px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
 
-.cert-thumb-btn:hover img,
-.cert-thumb-btn:focus-visible img {
-  transform: scale(1.02);
-}
-
-.cert-thumb-btn:focus-visible {
+.cert-card-trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
-.cert-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 14px 16px 16px;
-}
-
 .cert-meta-top {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .cert-date {
@@ -769,48 +761,40 @@ body {
   color: var(--text-muted);
 }
 
-.cert-body h3 {
-  margin: 0 0 5px;
-  font-size: 0.95rem;
+.cert-card-trigger h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.4;
   color: var(--text-primary);
 }
 
 .cert-issuer {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--text-secondary);
 }
 
-.cert-actions {
+.cert-open-hint {
   margin-top: auto;
-}
-
-.cert-view-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-border);
   background-color: var(--bg-sheet);
   color: var(--accent-text);
-  font-family: inherit;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.cert-view-btn:hover,
-.cert-view-btn:focus-visible {
+.cert-card:hover .cert-open-hint,
+.cert-card-trigger:focus-visible .cert-open-hint {
   background: var(--accent-gradient);
   border-color: transparent;
   color: #ffffff;
-  transform: translateY(-1px);
-  outline: none;
 }
 
 /* İletişim */
@@ -1186,7 +1170,7 @@ body {
   .contact-card,
   .cert-card,
   .timeline-item,
-  .skill-item {
+  .expand-card {
     break-inside: avoid;
   }
 
@@ -1197,11 +1181,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cert-thumb-btn {
-    display: none !important;
-  }
-
-  .skill-details {
+  .expand-body {
     display: block !important;
   }
 

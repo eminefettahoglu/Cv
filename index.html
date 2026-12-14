@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -29,6 +29,9 @@
   </script>
 </head>
 <body>
+  <!-- Etkileşimli Arka Plan Su / Dalga Efekti -->
+  <canvas id="bg-waves" class="bg-waves no-print" aria-hidden="true"></canvas>
+
   <div class="app-shell">
     <!-- Sol Sabit Profil Kartı -->
     <aside class="profile-sidebar" aria-label="Kişisel Bilgiler">
@@ -144,7 +147,7 @@
 
     <!-- Sağ Alt Alta İçerik Alanı -->
     <div class="workspace">
-      <!-- Sabit Üst Hızlı Gezinme Çubuğu -->
+      <!-- Sabit Cam Efektli Hızlı Gezinme -->
       <nav class="quick-nav no-print" aria-label="Bölümler">
         <a href="#hakkimda" class="nav-pill is-active" data-section="hakkimda" data-i18n="navAbout">Hakkımda</a>
         <a href="#egitim" class="nav-pill" data-section="egitim" data-i18n="navEducation">Eğitim</a>
@@ -205,7 +208,7 @@
           </div>
         </section>
 
-        <!-- Deneyim -->
+        <!-- Deneyim (Tıklayınca açılan açıklamalar) -->
         <section id="deneyim" class="section-card">
           <div class="section-header">
             <span class="section-icon" aria-hidden="true">
@@ -216,21 +219,49 @@
             </span>
             <h2 data-i18n="experienceTitle">Deneyim</h2>
           </div>
-          <div class="formal-list">
-            <article class="timeline-item">
-              <div class="timeline-top">
-                <h3 data-i18n="expClubTitle">Üniversite Sosyal Hizmet Kulübü</h3>
-                <span class="pill" data-i18n="expClubTag">Organizasyon</span>
+          <div class="accordion-list">
+            <article class="expand-card">
+              <button
+                type="button"
+                class="expand-trigger"
+                aria-expanded="false"
+                aria-controls="exp-detail-club"
+              >
+                <span class="expand-title-wrap">
+                  <span class="expand-title" data-i18n="expClubTitle">Üniversite Sosyal Hizmet Kulübü</span>
+                </span>
+                <span class="expand-right">
+                  <span class="pill" data-i18n="expClubTag">Organizasyon</span>
+                  <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="exp-detail-club" class="expand-body" hidden>
+                <p data-i18n="expClubDetail">Kulüp bünyesinde düzenlenen seminer, söyleşi ve sosyal farkındalık etkinliklerinin planlanması, duyuru koordinasyonu ve organizasyon süreçlerinin yürütülmesinde aktif görev aldım. Ekip içi iş birliğiyle etkinlik akışının düzenli ilerlemesine ve öğrenci katılımının desteklenmesine katkı sağladım.</p>
               </div>
-              <p class="timeline-subtitle" data-i18n="expClubDetail">Kulüp etkinlikleri ve organizasyon süreçlerinin planlanması ve yürütülmesi</p>
             </article>
-            <article class="timeline-item">
-              <div class="timeline-top">
-                <h3 data-i18n="expRole">Muhasebe Stajyeri</h3>
-                <span class="pill pill-warm">2024 – 2025</span>
+
+            <article class="expand-card">
+              <button
+                type="button"
+                class="expand-trigger"
+                aria-expanded="false"
+                aria-controls="exp-detail-intern"
+              >
+                <span class="expand-title-wrap">
+                  <span class="expand-title" data-i18n="expRole">Muhasebe Stajyeri</span>
+                </span>
+                <span class="expand-right">
+                  <span class="pill pill-warm">2024 – 2025</span>
+                  <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="exp-detail-intern" class="expand-body" hidden>
+                <p data-i18n="expDetailLong">Muhasebe ve Finansman Stajı (1 Yıl) kapsamında günlük evrak takibi, belge arşivleme ve veri düzenleme süreçlerinde aktif olarak görev aldım. İş akışlarının düzenli ilerlemesine destek olurken ekip içi iletişim, sorumluluk bilinci ve zaman yönetimi konularında önemli iş tecrübesi edindim.</p>
               </div>
-              <p class="timeline-subtitle" data-i18n="expDetail">Muhasebe ve Finansman Stajı (1 Yıl)</p>
-              <p class="timeline-desc" data-i18n="expTasks">Evrak takibi, veri düzenleme ve ekip içi iletişim süreçlerinde aktif görev</p>
             </article>
           </div>
         </section>
@@ -251,120 +282,132 @@
                 <h3 data-i18n="volOrg">Yeşilay</h3>
                 <span class="pill" data-i18n="volRole">Gönüllü</span>
               </div>
+              <ul class="vol-list">
+                <li data-i18n="volItem1">Ergenlik çağındaki öğrencilere yönelik madde bağımlılığıyla mücadele temalı tiyatro etkinliklerinde görev alınması</li>
+                <li data-i18n="volItem2">Ev hanımlarına yönelik düzenlenen karakalem resim eğitimi etkinliklerine destek verilmesi</li>
+                <li data-i18n="volItem3">Başakşehir Borsa MESEM öğrencileri için bilgilendirici sinema gösterimi, piknik ve açık hava takım oyunu eşliğinde farkındalık etkinlikleri</li>
+                <li data-i18n="volItem4">Anaokulu öğrencilerine yönelik “Sağlıklı ve Sağlıksız Yiyecekler” farkındalık etkinliğinin gerçekleştirilmesi</li>
+                <li data-i18n="volItem5">Etnospor Kültür Festivali kapsamında Yeşilay bilgilendirme ve tanıtım standında gönüllü olarak görev alınması</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-top">
+                <h3 data-i18n="volSchoolTitle">Okul Tanıtım ve Rehberlik Gönüllülüğü</h3>
+                <span class="pill pill-warm" data-i18n="volSchoolTag">Lise Dönemi</span>
+              </div>
+              <p class="timeline-subtitle" data-i18n="volSchoolDesc">Lise öğrenimim sırasında otizm ve Down sendromlu öğrencilere okulu gezdirip birimlerin tanıtımını yaparak okul ortamına uyum süreçlerine destek oldum.</p>
             </article>
           </div>
         </section>
 
         <!-- Beceriler -->
         <section id="beceriler" class="section-card">
-          <div class="section-header section-header-between">
-            <div class="section-title-group">
-              <span class="section-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-                </svg>
-              </span>
-              <h2 data-i18n="competenciesTitle">Beceriler</h2>
-            </div>
-            <span class="pill pill-warm no-print" data-i18n="skillsHint">Detay için tıklayın</span>
+          <div class="section-header">
+            <span class="section-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              </svg>
+            </span>
+            <h2 data-i18n="competenciesTitle">Beceriler</h2>
           </div>
           <div class="skills-grid">
-            <div class="skill-item">
+            <div class="expand-card skill-card">
               <button
                 type="button"
-                class="skill-trigger"
+                class="expand-trigger"
                 aria-expanded="false"
                 aria-controls="skill-detail-case"
               >
-                <span class="skill-name" data-i18n="skillCase">Vaka Yönetimi ve Takibi</span>
-                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <span class="expand-title" data-i18n="skillCase">Vaka Yönetimi ve Takibi</span>
+                <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <div id="skill-detail-case" class="skill-details" hidden>
-                <span class="skill-source" data-i18n="skillCaseSource">Okul &amp; Dersler</span>
+              <div id="skill-detail-case" class="expand-body" hidden>
+                <span class="expand-source" data-i18n="skillCaseSource">Okul &amp; Dersler</span>
                 <p data-i18n="skillCaseDesc">Sosyal Hizmet bölümündeki derslerde vaka değerlendirme, planlama ve süreç izleme ilkeleri üzerinden temel bilgi edindim; ders örnekleri ve uygulamalı çalışmalar aracılığıyla vaka takibinin sistematik yapısını öğrendim.</p>
               </div>
             </div>
 
-            <div class="skill-item">
+            <div class="expand-card skill-card">
               <button
                 type="button"
-                class="skill-trigger"
+                class="expand-trigger"
                 aria-expanded="false"
                 aria-controls="skill-detail-interview"
               >
-                <span class="skill-name" data-i18n="skillInterview">Görüşme Teknikleri</span>
-                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <span class="expand-title" data-i18n="skillInterview">Görüşme Teknikleri</span>
+                <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <div id="skill-detail-interview" class="skill-details" hidden>
-                <span class="skill-source" data-i18n="skillInterviewSource">Okul &amp; Gönüllülük</span>
+              <div id="skill-detail-interview" class="expand-body" hidden>
+                <span class="expand-source" data-i18n="skillInterviewSource">Okul &amp; Gönüllülük</span>
                 <p data-i18n="skillInterviewDesc">Üniversite derslerinde görüşme, etkin dinleme ve empatik iletişim yaklaşımlarının kuramsal temelini öğrendim; kulüp ve gönüllülük faaliyetlerindeki birebir iletişim süreçleriyle bu teknikleri pratikte gözlemleme ve geliştirme fırsatı buldum.</p>
               </div>
             </div>
 
-            <div class="skill-item">
+            <div class="expand-card skill-card">
               <button
                 type="button"
-                class="skill-trigger"
+                class="expand-trigger"
                 aria-expanded="false"
                 aria-controls="skill-detail-crisis"
               >
-                <span class="skill-name" data-i18n="skillCrisis">Kriz Müdahalesi</span>
-                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <span class="expand-title" data-i18n="skillCrisis">Kriz Müdahalesi</span>
+                <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <div id="skill-detail-crisis" class="skill-details" hidden>
-                <span class="skill-source" data-i18n="skillCrisisSource">Okul, Gönüllülük &amp; Seminerler</span>
+              <div id="skill-detail-crisis" class="expand-body" hidden>
+                <span class="expand-source" data-i18n="skillCrisisSource">Okul, Gönüllülük &amp; Seminerler</span>
                 <p data-i18n="skillCrisisDesc">Bölüm derslerindeki temel kriz yaklaşımını, katıldığım davranışsal bağımlılık ve psikopatoloji seminerleriyle ayrıca gönüllülük deneyimlerimle pekiştirerek zorlu durumlara soğukkanlı ve destekleyici yaklaşma konusunda gelişim sağladım.</p>
               </div>
             </div>
 
-            <div class="skill-item">
+            <div class="expand-card skill-card">
               <button
                 type="button"
-                class="skill-trigger"
+                class="expand-trigger"
                 aria-expanded="false"
                 aria-controls="skill-detail-stress"
               >
-                <span class="skill-name" data-i18n="skillStress">Stres Yönetimi</span>
-                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <span class="expand-title" data-i18n="skillStress">Stres Yönetimi</span>
+                <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <div id="skill-detail-stress" class="skill-details" hidden>
-                <span class="skill-source" data-i18n="skillStressSource">Gönüllülük, Staj &amp; Kişisel Merak</span>
+              <div id="skill-detail-stress" class="expand-body" hidden>
+                <span class="expand-source" data-i18n="skillStressSource">Gönüllülük, Staj &amp; Kişisel Merak</span>
                 <p data-i18n="skillStressDesc">Sosyal Hizmet Kulübü organizasyonları, muhasebe stajı ve gönüllülük çalışmalarında zaman yönetimi ve yoğunlukla başa çıkma deneyimi kazandım; kendi merakımla da stres yönetimi yöntemlerini araştırıp uygulayarak bu becerimi güçlendirdim.</p>
               </div>
             </div>
 
-            <div class="skill-item skill-item-wide">
+            <div class="expand-card skill-card skill-item-wide">
               <button
                 type="button"
-                class="skill-trigger"
+                class="expand-trigger"
                 aria-expanded="false"
                 aria-controls="skill-detail-digital"
               >
-                <span class="skill-name" data-i18n="skillDigital">Dijital ve Ofis Araçları</span>
-                <span class="skill-trigger-right">
+                <span class="expand-title" data-i18n="skillDigital">Dijital ve Ofis Araçları</span>
+                <span class="expand-right">
                   <span class="pill pill-warm" data-i18n="skillDigitalLevel">Temel Düzey</span>
-                  <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </span>
               </button>
-              <div id="skill-detail-digital" class="skill-details" hidden>
-                <span class="skill-source" data-i18n="skillDigitalSource">Okul, Staj &amp; Kişisel Merak</span>
+              <div id="skill-detail-digital" class="expand-body" hidden>
+                <span class="expand-source" data-i18n="skillDigitalSource">Okul, Staj &amp; Kişisel Merak</span>
                 <p data-i18n="skillDigitalDesc">Lisedeki Muhasebe ve Finansman eğitimi ile 1 yıllık staj sürecindeki evrak ve veri düzenleme işlerinde temel ofis araçlarını aktif kullandım; bilgisayara olan kişisel merakım sayesinde de dijital araçları araştırıp bu kişisel web sayfasını oluşturarak deneyim kazandım.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Sertifikalar ve Belgeler -->
+        <!-- Sertifikalar ve Belgeler (Yalnızca başlık ve bilgi görünür; tıklayınca belge açılır) -->
         <section id="sertifikalar" class="section-card">
           <div class="section-header section-header-between">
             <div class="section-title-group">
@@ -383,141 +426,69 @@
             <article class="cert-card">
               <button
                 type="button"
-                class="cert-thumb-btn"
+                class="cert-card-trigger"
                 data-cert-src="belgeler/romantik-iliskilerde-bozukluk-semineri.jpg"
                 data-cert-key="cert1"
-                aria-label="Romantik İlişkilerde Borderline ve Bipolar Bozukluk belgesini büyüt"
               >
-                <img
-                  src="belgeler/romantik-iliskilerde-bozukluk-semineri.jpg"
-                  alt="Romantik İlişkilerde Borderline ve Bipolar Bozukluk Katılım Belgesi"
-                  loading="lazy"
-                />
-              </button>
-              <div class="cert-body">
                 <div class="cert-meta-top">
                   <span class="pill" data-i18n="certTypeParticipation">Katılım Belgesi</span>
                   <span class="cert-date" data-i18n="cert1Date">17 Aralık 2025</span>
                 </div>
                 <h3 data-i18n="cert1Title">Romantik İlişkilerde Borderline ve Bipolar Bozukluk</h3>
                 <p class="cert-issuer" data-i18n="cert1Issuer">Etkili Psikoloji · Uzm. Kln. Psk. Nihal Karagöz</p>
-                <div class="cert-actions no-print">
-                  <button
-                    type="button"
-                    class="cert-view-btn"
-                    data-cert-src="belgeler/romantik-iliskilerde-bozukluk-semineri.jpg"
-                    data-cert-key="cert1"
-                    data-i18n="certViewBtn"
-                  >
-                    Belgeyi Görüntüle
-                  </button>
-                </div>
-              </div>
+                <span class="cert-open-hint no-print" data-i18n="certViewBtn">Belgeyi Görüntüle</span>
+              </button>
             </article>
 
             <article class="cert-card">
               <button
                 type="button"
-                class="cert-thumb-btn"
+                class="cert-card-trigger"
                 data-cert-src="belgeler/davranissal-bagimliliklari-anlamak.jpg?v=2"
                 data-cert-key="cert2"
-                aria-label="Davranışsal Bağımlılıkları Anlamak belgesini büyüt"
               >
-                <img
-                  src="belgeler/davranissal-bagimliliklari-anlamak.jpg?v=2"
-                  alt="Davranışsal Bağımlılıkları Anlamak Katılım Belgesi"
-                  loading="lazy"
-                />
-              </button>
-              <div class="cert-body">
                 <div class="cert-meta-top">
                   <span class="pill" data-i18n="certTypeParticipation">Katılım Belgesi</span>
                   <span class="cert-date" data-i18n="cert2Date">02 Aralık 2025</span>
                 </div>
                 <h3 data-i18n="cert2Title">Davranışsal Bağımlılıkları Anlamak</h3>
                 <p class="cert-issuer" data-i18n="cert2Issuer">İstanbul Sabahattin Zaim Üniversitesi · Bağımlılıkla Mücadele Komisyonu</p>
-                <div class="cert-actions no-print">
-                  <button
-                    type="button"
-                    class="cert-view-btn"
-                    data-cert-src="belgeler/davranissal-bagimliliklari-anlamak.jpg?v=2"
-                    data-cert-key="cert2"
-                    data-i18n="certViewBtn"
-                  >
-                    Belgeyi Görüntüle
-                  </button>
-                </div>
-              </div>
+                <span class="cert-open-hint no-print" data-i18n="certViewBtn">Belgeyi Görüntüle</span>
+              </button>
             </article>
 
             <article class="cert-card">
               <button
                 type="button"
-                class="cert-thumb-btn"
+                class="cert-card-trigger"
                 data-cert-src="belgeler/tez-yazma-sureci-soylesisi.jpg?v=2"
                 data-cert-key="cert3"
-                aria-label="Tez Yazma Süreci belgesini büyüt"
               >
-                <img
-                  src="belgeler/tez-yazma-sureci-soylesisi.jpg?v=2"
-                  alt="Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon Katılım Belgesi"
-                  loading="lazy"
-                />
-              </button>
-              <div class="cert-body">
                 <div class="cert-meta-top">
                   <span class="pill" data-i18n="certTypeParticipation">Katılım Belgesi</span>
                   <span class="cert-date" data-i18n="cert3Date">07 Ekim 2025</span>
                 </div>
                 <h3 data-i18n="cert3Title">Tez Yazma Süreci: Kaynak, Yöntem ve Motivasyon</h3>
                 <p class="cert-issuer" data-i18n="cert3Issuer">SHF Sosyal Hizmet Akademisi</p>
-                <div class="cert-actions no-print">
-                  <button
-                    type="button"
-                    class="cert-view-btn"
-                    data-cert-src="belgeler/tez-yazma-sureci-soylesisi.jpg?v=2"
-                    data-cert-key="cert3"
-                    data-i18n="certViewBtn"
-                  >
-                    Belgeyi Görüntüle
-                  </button>
-                </div>
-              </div>
+                <span class="cert-open-hint no-print" data-i18n="certViewBtn">Belgeyi Görüntüle</span>
+              </button>
             </article>
 
             <article class="cert-card">
               <button
                 type="button"
-                class="cert-thumb-btn"
+                class="cert-card-trigger"
                 data-cert-src="belgeler/akran-egitimi.jpg"
                 data-cert-key="cert5"
-                aria-label="Akran Eğitimi belgesini büyüt"
               >
-                <img
-                  src="belgeler/akran-egitimi.jpg"
-                  alt="Genç Kızılay Akran Eğitimi Katılım Belgesi"
-                  loading="lazy"
-                />
-              </button>
-              <div class="cert-body">
                 <div class="cert-meta-top">
                   <span class="pill" data-i18n="certTypeParticipation">Katılım Belgesi</span>
                   <span class="cert-date" data-i18n="cert5Date">Genç Kızılay İZÜ</span>
                 </div>
                 <h3 data-i18n="cert5Title">Akran Eğitimi</h3>
                 <p class="cert-issuer" data-i18n="cert5Issuer">Genç Kızılay · İstanbul Sabahattin Zaim Üniversitesi Eğitim Birimi</p>
-                <div class="cert-actions no-print">
-                  <button
-                    type="button"
-                    class="cert-view-btn"
-                    data-cert-src="belgeler/akran-egitimi.jpg"
-                    data-cert-key="cert5"
-                    data-i18n="certViewBtn"
-                  >
-                    Belgeyi Görüntüle
-                  </button>
-                </div>
-              </div>
+                <span class="cert-open-hint no-print" data-i18n="certViewBtn">Belgeyi Görüntüle</span>
+              </button>
             </article>
           </div>
         </section>
@@ -564,21 +535,58 @@
               </span>
               <h2 data-i18n="interestsTitle">İlgi Alanları</h2>
             </div>
-            <div class="soft-box interests-list">
-              <div class="interest-chip">
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="16" r="3" />
-                </svg>
-                <span data-i18n="interestGuitar">Gitar Çalmak</span>
+            <div class="accordion-list">
+              <div class="expand-card">
+                <button
+                  type="button"
+                  class="expand-trigger"
+                  aria-expanded="false"
+                  aria-controls="interest-detail-guitar"
+                >
+                  <span class="expand-title-wrap">
+                    <svg class="interest-inline-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M9 18V5l12-2v13" />
+                      <circle cx="6" cy="18" r="3" />
+                      <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    <span class="expand-title" data-i18n="interestGuitar">Gitar Çalmak</span>
+                  </span>
+                  <span class="expand-right">
+                    <span class="pill" data-i18n="interestGuitarTag">Orta Düzey</span>
+                    <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
+                </button>
+                <div id="interest-detail-guitar" class="expand-body" hidden>
+                  <p data-i18n="interestGuitarDesc">Gitar çalmaya uzun süredir ilgi duyuyorum; akor geçişleri, ritim kalıpları ve farklı parçaları seslendirme konusunda orta düzeyde bilgi ve pratiğe sahibim. Boş zamanlarımda yeni ezgiler öğrenerek müzik kulağımı ve tekniğimi geliştirmeye devam ediyorum.</p>
+                </div>
               </div>
-              <div class="interest-chip">
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="4" width="18" height="12" rx="2" />
-                  <path d="M2 20h20" />
-                </svg>
-                <span data-i18n="interestComputer">Bilgisayar</span>
+
+              <div class="expand-card">
+                <button
+                  type="button"
+                  class="expand-trigger"
+                  aria-expanded="false"
+                  aria-controls="interest-detail-computer"
+                >
+                  <span class="expand-title-wrap">
+                    <svg class="interest-inline-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="3" y="4" width="18" height="12" rx="2" />
+                      <path d="M2 20h20" />
+                    </svg>
+                    <span class="expand-title" data-i18n="interestComputer">Bilgisayar</span>
+                  </span>
+                  <span class="expand-right">
+                    <span class="pill pill-warm" data-i18n="interestComputerTag">Dijital &amp; Oyun</span>
+                    <svg class="expand-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
+                </button>
+                <div id="interest-detail-computer" class="expand-body" hidden>
+                  <p data-i18n="interestComputerDesc">Küçüklüğümden beri bilgisayara ve dijital dünyaya karşı büyük bir ilgim var; özellikle bilgisayar oyunları, oyunların görsel dünyaları ve etkileşimli yapıları en çok ilgimi çeken alanlar arasında yer alıyor. Teknolojiyi keşfetmekten ve dijital ortamlarda üretken vakit geçirmekten keyif alıyorum.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -651,6 +659,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=14" defer></script>
+  <script src="script.js?v=15" defer></script>
 </body>
 </html>

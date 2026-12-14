@@ -32,15 +32,24 @@
       experienceTitle: 'Deneyim',
       expClubTitle: 'Üniversite Sosyal Hizmet Kulübü',
       expClubTag: 'Organizasyon',
-      expClubDetail: 'Kulüp etkinlikleri ve organizasyon süreçlerinin planlanması ve yürütülmesi',
+      expClubDetail:
+        'Kulüp bünyesinde düzenlenen seminer, söyleşi ve sosyal farkındalık etkinliklerinin planlanması, duyuru koordinasyonu ve organizasyon süreçlerinin yürütülmesinde aktif görev aldım. Ekip içi iş birliğiyle etkinlik akışının düzenli ilerlemesine ve öğrenci katılımının desteklenmesine katkı sağladım.',
       expRole: 'Muhasebe Stajyeri',
-      expDetail: 'Muhasebe ve Finansman Stajı (1 Yıl)',
-      expTasks: 'Evrak takibi, veri düzenleme ve ekip içi iletişim süreçlerinde aktif görev',
+      expDetailLong:
+        'Muhasebe ve Finansman Stajı (1 Yıl) kapsamında günlük evrak takibi, belge arşivleme ve veri düzenleme süreçlerinde aktif olarak görev aldım. İş akışlarının düzenli ilerlemesine destek olurken ekip içi iletişim, sorumluluk bilinci ve zaman yönetimi konularında önemli iş tecrübesi edindim.',
       volunteeringTitle: 'Gönüllülükler',
       volOrg: 'Yeşilay',
       volRole: 'Gönüllü',
+      volItem1: 'Ergenlik çağındaki öğrencilere yönelik madde bağımlılığıyla mücadele temalı tiyatro etkinliklerinde görev alınması',
+      volItem2: 'Ev hanımlarına yönelik düzenlenen karakalem resim eğitimi etkinliklerine destek verilmesi',
+      volItem3: 'Başakşehir Borsa MESEM öğrencileri için bilgilendirici sinema gösterimi, piknik ve açık hava takım oyunu eşliğinde farkındalık etkinlikleri',
+      volItem4: 'Anaokulu öğrencilerine yönelik “Sağlıklı ve Sağlıksız Yiyecekler” farkındalık etkinliğinin gerçekleştirilmesi',
+      volItem5: 'Etnospor Kültür Festivali kapsamında Yeşilay bilgilendirme ve tanıtım standında gönüllü olarak görev alınması',
+      volSchoolTitle: 'Okul Tanıtım ve Rehberlik Gönüllülüğü',
+      volSchoolTag: 'Lise Dönemi',
+      volSchoolDesc:
+        'Lise öğrenimim sırasında otizm ve Down sendromlu öğrencilere okulu gezdirip birimlerin tanıtımını yaparak okul ortamına uyum süreçlerine destek oldum.',
       competenciesTitle: 'Beceriler',
-      skillsHint: 'Detay için tıklayın',
       skillCase: 'Vaka Yönetimi ve Takibi',
       skillCaseSource: 'Okul & Dersler',
       skillCaseDesc:
@@ -88,7 +97,13 @@
       langLevelAria: 'Orta seviye (5 üzerinden 3)',
       interestsTitle: 'İlgi Alanları',
       interestGuitar: 'Gitar Çalmak',
+      interestGuitarTag: 'Orta Düzey',
+      interestGuitarDesc:
+        'Gitar çalmaya uzun süredir ilgi duyuyorum; akor geçişleri, ritim kalıpları ve farklı parçaları seslendirme konusunda orta düzeyde bilgi ve pratiğe sahibim. Boş zamanlarımda yeni ezgiler öğrenerek müzik kulağımı ve tekniğimi geliştirmeye devam ediyorum.',
       interestComputer: 'Bilgisayar',
+      interestComputerTag: 'Dijital & Oyun',
+      interestComputerDesc:
+        'Küçüklüğümden beri bilgisayara ve dijital dünyaya karşı büyük bir ilgim var; özellikle bilgisayar oyunları, oyunların görsel dünyaları ve etkileşimli yapıları en çok ilgimi çeken alanlar arasında yer alıyor. Teknolojiyi keşfetmekten ve dijital ortamlarda üretken vakit geçirmekten keyif alıyorum.',
       contactTitle: 'İletişim',
       contactEmail: 'E-posta',
       footerText: 'Emine Fettahoğlu · Kişisel CV Sayfası',
@@ -128,15 +143,24 @@
       experienceTitle: 'Experience',
       expClubTitle: 'University Social Work Club',
       expClubTag: 'Organization',
-      expClubDetail: 'Planning and coordination of club events and organizational activities',
+      expClubDetail:
+        'I took an active role in planning, coordinating announcements, and managing operational processes for seminars, talks, and social awareness events organized by the club. Through team collaboration, I contributed to smooth event execution and student engagement.',
       expRole: 'Accounting Intern',
-      expDetail: 'Accounting and Finance Internship (1 Year)',
-      expTasks: 'Document tracking, data organization, and active support in internal team communication processes',
+      expDetailLong:
+        'During my 1-year Accounting and Finance Internship, I actively assisted with daily document tracking, filing, and data organization processes. While supporting smooth workflows, I gained valuable workplace experience in internal team communication, accountability, and time management.',
       volunteeringTitle: 'Volunteering',
       volOrg: 'Turkish Green Crescent (Yeşilay)',
       volRole: 'Volunteer',
+      volItem1: 'Supporting substance-addiction awareness theater activities for adolescent students',
+      volItem2: 'Assisting in charcoal drawing workshops organized for homemakers',
+      volItem3: 'Awareness activities including educational film screenings, picnics, and outdoor team games for Başakşehir Borsa MESEM students',
+      volItem4: 'Conducting a “Healthy and Unhealthy Foods” awareness activity for kindergarten students',
+      volItem5: 'Volunteering at the Yeşilay awareness and information booth during the Ethnosport Cultural Festival',
+      volSchoolTitle: 'School Orientation & Peer Guidance Volunteering',
+      volSchoolTag: 'High School',
+      volSchoolDesc:
+        'During high school, I guided students with autism and Down syndrome on campus tours, introducing school units and supporting their orientation to the school environment.',
       competenciesTitle: 'Skills',
-      skillsHint: 'Click for details',
       skillCase: 'Case Management and Follow-up',
       skillCaseSource: 'University Coursework',
       skillCaseDesc:
@@ -184,7 +208,13 @@
       langLevelAria: 'Intermediate (3 out of 5)',
       interestsTitle: 'Interests',
       interestGuitar: 'Playing Guitar',
+      interestGuitarTag: 'Intermediate',
+      interestGuitarDesc:
+        'I have had a lasting interest in playing the guitar and possess an intermediate level of knowledge and practice in chord transitions, rhythm patterns, and performing various pieces. In my free time, I continue developing my musical ear and technique by learning new melodies.',
       interestComputer: 'Computers',
+      interestComputerTag: 'Digital & Gaming',
+      interestComputerDesc:
+        'Since childhood, I have been deeply interested in computers and the digital world, with a particular curiosity for video games, their visual worlds, and interactive mechanics. I enjoy exploring technology and spending creative time in digital environments.',
       contactTitle: 'Contact',
       contactEmail: 'Email',
       footerText: 'Emine Fettahoğlu · Personal CV Page',
@@ -415,10 +445,10 @@
     });
   }
 
-  // Açılır beceri kartları
-  document.querySelectorAll('.skill-trigger').forEach(function (trigger) {
+  // Ortak açılır kartlar (Deneyim, Beceriler, İlgi Alanları)
+  document.querySelectorAll('.expand-trigger').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
-      const card = trigger.closest('.skill-item');
+      const card = trigger.closest('.expand-card');
       const detailId = trigger.getAttribute('aria-controls');
       const detailEl = detailId ? document.getElementById(detailId) : null;
       if (!card || !detailEl) return;
@@ -429,6 +459,140 @@
       detailEl.hidden = !nextOpen;
     });
   });
+
+  // Etkileşimli Arka Plan Su / Dalga Efekti
+  const canvas = document.getElementById('bg-waves');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && canvas.getContext && !reducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let pointerActive = false;
+    let lastRippleAt = 0;
+    const ripples = [];
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function addRipple(x, y, maxR, alpha) {
+      if (ripples.length > 18) ripples.shift();
+      ripples.push({ x: x, y: y, r: 6, maxR: maxR, alpha: alpha });
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener(
+      'pointermove',
+      function (e) {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        pointerActive = true;
+        const now = performance.now();
+        if (now - lastRippleAt > 110) {
+          lastRippleAt = now;
+          addRipple(e.clientX, e.clientY, 130, 0.24);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'pointerdown',
+      function (e) {
+        addRipple(e.clientX, e.clientY, 220, 0.34);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('pointerleave', function () {
+      pointerActive = false;
+    });
+
+    resizeCanvas();
+
+    const waveLayers = [
+      { baseY: 0.26, amp: 18, freq: 0.0042, speed: 0.0008, colorLight: 'rgba(37, 99, 235, 0.075)', colorDark: 'rgba(96, 165, 250, 0.11)' },
+      { baseY: 0.54, amp: 24, freq: 0.0034, speed: -0.00065, colorLight: 'rgba(124, 58, 237, 0.07)', colorDark: 'rgba(139, 92, 246, 0.11)' },
+      { baseY: 0.80, amp: 20, freq: 0.0048, speed: 0.00055, colorLight: 'rgba(91, 77, 245, 0.065)', colorDark: 'rgba(99, 102, 241, 0.10)' },
+    ];
+
+    function renderWaves(time) {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = root.getAttribute('data-theme') === 'dark';
+
+      // Dalga katmanları
+      for (let i = 0; i < waveLayers.length; i++) {
+        const layer = waveLayers[i];
+        const y0 = height * layer.baseY;
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+
+        for (let x = 0; x <= width; x += 24) {
+          let y = y0 + Math.sin(x * layer.freq + time * layer.speed + i * 1.4) * layer.amp;
+          y += Math.cos(x * layer.freq * 0.65 - time * layer.speed * 1.2) * (layer.amp * 0.45);
+
+          if (pointerActive) {
+            const dx = x - pointerX;
+            const dy = y - pointerY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 220) {
+              const force = (1 - dist / 220);
+              y += Math.sin(dist * 0.055 - time * 0.006) * 18 * force;
+            }
+          }
+
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fillStyle = isDark ? layer.colorDark : layer.colorLight;
+        ctx.fill();
+      }
+
+      // Fare su halkaları (ripples)
+      for (let j = ripples.length - 1; j >= 0; j--) {
+        const rp = ripples[j];
+        rp.r += 2.1;
+        const progress = rp.r / rp.maxR;
+        if (progress >= 1) {
+          ripples.splice(j, 1);
+          continue;
+        }
+        const fade = rp.alpha * (1 - progress);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark
+          ? 'rgba(147, 197, 253, ' + fade.toFixed(3) + ')'
+          : 'rgba(91, 77, 245, ' + fade.toFixed(3) + ')';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        if (rp.r > 22) {
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r * 0.65, 0, Math.PI * 2);
+          ctx.strokeStyle = isDark
+            ? 'rgba(167, 139, 250, ' + (fade * 0.6).toFixed(3) + ')'
+            : 'rgba(37, 99, 235, ' + (fade * 0.6).toFixed(3) + ')';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(renderWaves);
+    }
+
+    requestAnimationFrame(renderWaves);
+  }
 
   applyLanguage(currentLang);
   updateScrollState();
