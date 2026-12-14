@@ -88,6 +88,20 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Üst Okuma İlerleme Çubuğu */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 200;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 10px rgba(91, 77, 245, 0.45);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /* Etkileşimli Arka Plan Su & Dalga Kanvası */
 .bg-waves {
   position: fixed;
@@ -118,6 +132,7 @@ body {
 }
 
 .profile-card {
+  position: relative;
   background-color: var(--bg-sheet);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -126,6 +141,43 @@ body {
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.profile-card::before,
+.section-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, -500px) var(--my, -500px),
+    rgba(91, 77, 245, 0.13),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .profile-card::before,
+:root[data-theme="dark"] .section-card::before {
+  background: radial-gradient(
+    400px circle at var(--mx, -500px) var(--my, -500px),
+    rgba(129, 140, 248, 0.18),
+    transparent 70%
+  );
+}
+
+.profile-card.has-spotlight::before,
+.section-card.has-spotlight::before {
+  opacity: 1;
+}
+
+.profile-card > *,
+.section-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .profile-banner {
@@ -288,7 +340,8 @@ body {
   box-shadow: 0 8px 20px rgba(91, 77, 245, 0.34);
 }
 
-.print-btn-full {
+.print-btn-full,
+.action-btn-full {
   width: 100%;
   padding: 10px 12px;
 }
@@ -371,6 +424,8 @@ body {
 }
 
 .section-card {
+  position: relative;
+  overflow: hidden;
   scroll-margin-top: 84px;
   background-color: var(--bg-sheet);
   backdrop-filter: blur(14px);
@@ -379,7 +434,20 @@ body {
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
   padding: 26px 28px;
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.45s ease, transform 0.45s ease;
+}
+
+:root.reveal-ready .section-card,
+:root.reveal-ready #yetenekler {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.45s ease, transform 0.45s ease;
+}
+
+:root.reveal-ready .section-card.is-revealed,
+:root.reveal-ready #yetenekler.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-card:hover {
@@ -438,6 +506,63 @@ body {
   color: var(--text-secondary);
   font-size: 0.98rem;
   line-height: 1.75;
+}
+
+/* 3'lü Odak & Güçlü Yönler Vitrin Şeridi */
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 20px rgba(59, 82, 189, 0.1);
+}
+
+.highlight-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.highlight-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.highlight-card strong {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.highlight-card span:last-child {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
 /* Liste Satırları (Eğitim, Gönüllülükler) */
@@ -1135,7 +1260,8 @@ body {
   .two-col-grid,
   .contact-grid,
   .certificates-grid,
-  .skills-grid {
+  .skills-grid,
+  .highlights-strip {
     grid-template-columns: 1fr;
   }
 
@@ -1248,6 +1374,17 @@ body {
     border: 1px solid var(--border-soft);
     padding: 14px 16px;
     break-inside: avoid;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .profile-card::before,
+  .section-card::before {
+    display: none !important;
+  }
+
+  .highlights-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .two-col-grid,
