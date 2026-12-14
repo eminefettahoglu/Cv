@@ -40,12 +40,28 @@
       volOrg: 'Yeşilay',
       volRole: 'Gönüllü',
       competenciesTitle: 'Beceriler',
+      skillsHint: 'Detay için tıklayın',
       skillCase: 'Vaka Yönetimi ve Takibi',
+      skillCaseSource: 'Okul & Dersler',
+      skillCaseDesc:
+        'Sosyal Hizmet bölümündeki derslerde vaka değerlendirme, planlama ve süreç izleme ilkeleri üzerinden temel bilgi edindim; ders örnekleri ve uygulamalı çalışmalar aracılığıyla vaka takibinin sistematik yapısını öğrendim.',
       skillInterview: 'Görüşme Teknikleri',
+      skillInterviewSource: 'Okul & Gönüllülük',
+      skillInterviewDesc:
+        'Üniversite derslerinde görüşme, etkin dinleme ve empatik iletişim yaklaşımlarının kuramsal temelini öğrendim; kulüp ve gönüllülük faaliyetlerindeki birebir iletişim süreçleriyle bu teknikleri pratikte gözlemleme ve geliştirme fırsatı buldum.',
       skillCrisis: 'Kriz Müdahalesi',
+      skillCrisisSource: 'Okul, Gönüllülük & Seminerler',
+      skillCrisisDesc:
+        'Bölüm derslerindeki temel kriz yaklaşımını, katıldığım davranışsal bağımlılık ve psikopatoloji seminerleriyle ayrıca gönüllülük deneyimlerimle pekiştirerek zorlu durumlara soğukkanlı ve destekleyici yaklaşma konusunda gelişim sağladım.',
       skillStress: 'Stres Yönetimi',
+      skillStressSource: 'Gönüllülük, Staj & Kişisel Merak',
+      skillStressDesc:
+        'Sosyal Hizmet Kulübü organizasyonları, muhasebe stajı ve gönüllülük çalışmalarında zaman yönetimi ve yoğunlukla başa çıkma deneyimi kazandım; kendi merakımla da stres yönetimi yöntemlerini araştırıp uygulayarak bu becerimi güçlendirdim.',
       skillDigital: 'Dijital ve Ofis Araçları',
       skillDigitalLevel: 'Temel Düzey',
+      skillDigitalSource: 'Okul, Staj & Kişisel Merak',
+      skillDigitalDesc:
+        'Lisedeki Muhasebe ve Finansman eğitimi ile 1 yıllık staj sürecindeki evrak ve veri düzenleme işlerinde temel ofis araçlarını aktif kullandım; bilgisayara olan kişisel merakım sayesinde de dijital araçları araştırıp bu kişisel web sayfasını oluşturarak deneyim kazandım.',
       certsTitle: 'Sertifikalar ve Belgeler',
       certsCount: '4 Belge',
       certTypeParticipation: 'Katılım Belgesi',
@@ -120,12 +136,28 @@
       volOrg: 'Turkish Green Crescent (Yeşilay)',
       volRole: 'Volunteer',
       competenciesTitle: 'Skills',
+      skillsHint: 'Click for details',
       skillCase: 'Case Management and Follow-up',
+      skillCaseSource: 'University Coursework',
+      skillCaseDesc:
+        'Through undergraduate coursework in Social Work, I built foundational knowledge in case assessment, planning, and follow-up principles, learning how systematic case tracking is structured via class examples and applied exercises.',
       skillInterview: 'Interviewing Techniques',
+      skillInterviewSource: 'Coursework & Volunteering',
+      skillInterviewDesc:
+        'I learned the theoretical foundations of interviewing, active listening, and empathic communication in my university classes, and strengthened these techniques through one-on-one interactions in club and volunteering activities.',
       skillCrisis: 'Crisis Intervention',
+      skillCrisisSource: 'Coursework, Volunteering & Seminars',
+      skillCrisisDesc:
+        'I built a foundational approach to crisis response in my department courses and reinforced it with seminars on behavioral addictions and psychopathology alongside volunteering experiences, developing a calm and supportive stance in challenging situations.',
       skillStress: 'Stress Management',
+      skillStressSource: 'Volunteering, Internship & Self-Study',
+      skillStressDesc:
+        'I gained experience managing time pressure and workload through Social Work Club events, my accounting internship, and volunteering activities; driven by personal curiosity, I also researched and practiced stress-coping strategies.',
       skillDigital: 'Digital and Office Tools',
       skillDigitalLevel: 'Basic Level',
+      skillDigitalSource: 'School, Internship & Self-Taught',
+      skillDigitalDesc:
+        'I actively used basic office tools during my high school Accounting and Finance classes and document/data organization tasks in my 1-year internship; out of personal curiosity for computers, I further developed my digital skills by exploring tools and building this personal CV website.',
       certsTitle: 'Certificates & Documents',
       certsCount: '4 Certificates',
       certTypeParticipation: 'Certificate of Participation',
@@ -382,6 +414,21 @@
       }
     });
   }
+
+  // Açılır beceri kartları
+  document.querySelectorAll('.skill-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      const card = trigger.closest('.skill-item');
+      const detailId = trigger.getAttribute('aria-controls');
+      const detailEl = detailId ? document.getElementById(detailId) : null;
+      if (!card || !detailEl) return;
+
+      const nextOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      trigger.setAttribute('aria-expanded', String(nextOpen));
+      card.classList.toggle('is-open', nextOpen);
+      detailEl.hidden = !nextOpen;
+    });
+  });
 
   applyLanguage(currentLang);
   updateScrollState();

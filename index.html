@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
   <script>
     try {
       if (localStorage.getItem('cv-theme') === 'dark') {
@@ -257,30 +257,109 @@
 
         <!-- Beceriler -->
         <section id="beceriler" class="section-card">
-          <div class="section-header">
-            <span class="section-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24">
-                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-              </svg>
-            </span>
-            <h2 data-i18n="competenciesTitle">Beceriler</h2>
+          <div class="section-header section-header-between">
+            <div class="section-title-group">
+              <span class="section-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                </svg>
+              </span>
+              <h2 data-i18n="competenciesTitle">Beceriler</h2>
+            </div>
+            <span class="pill pill-warm no-print" data-i18n="skillsHint">Detay için tıklayın</span>
           </div>
           <div class="skills-grid">
             <div class="skill-item">
-              <span class="skill-name" data-i18n="skillCase">Vaka Yönetimi ve Takibi</span>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-expanded="false"
+                aria-controls="skill-detail-case"
+              >
+                <span class="skill-name" data-i18n="skillCase">Vaka Yönetimi ve Takibi</span>
+                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="skill-detail-case" class="skill-details" hidden>
+                <span class="skill-source" data-i18n="skillCaseSource">Okul &amp; Dersler</span>
+                <p data-i18n="skillCaseDesc">Sosyal Hizmet bölümündeki derslerde vaka değerlendirme, planlama ve süreç izleme ilkeleri üzerinden temel bilgi edindim; ders örnekleri ve uygulamalı çalışmalar aracılığıyla vaka takibinin sistematik yapısını öğrendim.</p>
+              </div>
             </div>
+
             <div class="skill-item">
-              <span class="skill-name" data-i18n="skillInterview">Görüşme Teknikleri</span>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-expanded="false"
+                aria-controls="skill-detail-interview"
+              >
+                <span class="skill-name" data-i18n="skillInterview">Görüşme Teknikleri</span>
+                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="skill-detail-interview" class="skill-details" hidden>
+                <span class="skill-source" data-i18n="skillInterviewSource">Okul &amp; Gönüllülük</span>
+                <p data-i18n="skillInterviewDesc">Üniversite derslerinde görüşme, etkin dinleme ve empatik iletişim yaklaşımlarının kuramsal temelini öğrendim; kulüp ve gönüllülük faaliyetlerindeki birebir iletişim süreçleriyle bu teknikleri pratikte gözlemleme ve geliştirme fırsatı buldum.</p>
+              </div>
             </div>
+
             <div class="skill-item">
-              <span class="skill-name" data-i18n="skillCrisis">Kriz Müdahalesi</span>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-expanded="false"
+                aria-controls="skill-detail-crisis"
+              >
+                <span class="skill-name" data-i18n="skillCrisis">Kriz Müdahalesi</span>
+                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="skill-detail-crisis" class="skill-details" hidden>
+                <span class="skill-source" data-i18n="skillCrisisSource">Okul, Gönüllülük &amp; Seminerler</span>
+                <p data-i18n="skillCrisisDesc">Bölüm derslerindeki temel kriz yaklaşımını, katıldığım davranışsal bağımlılık ve psikopatoloji seminerleriyle ayrıca gönüllülük deneyimlerimle pekiştirerek zorlu durumlara soğukkanlı ve destekleyici yaklaşma konusunda gelişim sağladım.</p>
+              </div>
             </div>
+
             <div class="skill-item">
-              <span class="skill-name" data-i18n="skillStress">Stres Yönetimi</span>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-expanded="false"
+                aria-controls="skill-detail-stress"
+              >
+                <span class="skill-name" data-i18n="skillStress">Stres Yönetimi</span>
+                <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="skill-detail-stress" class="skill-details" hidden>
+                <span class="skill-source" data-i18n="skillStressSource">Gönüllülük, Staj &amp; Kişisel Merak</span>
+                <p data-i18n="skillStressDesc">Sosyal Hizmet Kulübü organizasyonları, muhasebe stajı ve gönüllülük çalışmalarında zaman yönetimi ve yoğunlukla başa çıkma deneyimi kazandım; kendi merakımla da stres yönetimi yöntemlerini araştırıp uygulayarak bu becerimi güçlendirdim.</p>
+              </div>
             </div>
+
             <div class="skill-item skill-item-wide">
-              <span class="skill-name" data-i18n="skillDigital">Dijital ve Ofis Araçları</span>
-              <span class="pill pill-warm" data-i18n="skillDigitalLevel">Temel Düzey</span>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-expanded="false"
+                aria-controls="skill-detail-digital"
+              >
+                <span class="skill-name" data-i18n="skillDigital">Dijital ve Ofis Araçları</span>
+                <span class="skill-trigger-right">
+                  <span class="pill pill-warm" data-i18n="skillDigitalLevel">Temel Düzey</span>
+                  <svg class="skill-chevron no-print" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="skill-detail-digital" class="skill-details" hidden>
+                <span class="skill-source" data-i18n="skillDigitalSource">Okul, Staj &amp; Kişisel Merak</span>
+                <p data-i18n="skillDigitalDesc">Lisedeki Muhasebe ve Finansman eğitimi ile 1 yıllık staj sürecindeki evrak ve veri düzenleme işlerinde temel ofis araçlarını aktif kullandım; bilgisayara olan kişisel merakım sayesinde de dijital araçları araştırıp bu kişisel web sayfasını oluşturarak deneyim kazandım.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -572,6 +651,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=12" defer></script>
+  <script src="script.js?v=14" defer></script>
 </body>
 </html>

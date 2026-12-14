@@ -492,19 +492,16 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px 13px;
+  align-items: start;
 }
 
 .skill-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 15px;
   background-color: var(--bg-soft);
   border: 1px solid var(--border-soft);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius-card);
-  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .skill-item:hover {
@@ -512,15 +509,102 @@ body {
   border-color: var(--accent-border);
 }
 
+.skill-item.is-open {
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 22px rgba(59, 82, 189, 0.1);
+}
+
 .skill-item-wide {
   grid-column: 1 / -1;
   border-left-color: var(--accent-orange);
+}
+
+.skill-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.skill-trigger:hover,
+.skill-trigger:focus-visible {
+  background-color: var(--accent-hover);
+  outline: none;
+}
+
+.skill-trigger-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .skill-name {
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.skill-chevron {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.skill-item.is-open .skill-chevron {
+  transform: rotate(180deg);
+}
+
+.skill-details {
+  padding: 12px 15px 14px;
+  border-top: 1px solid var(--border-soft);
+  background-color: var(--bg-sheet);
+  animation: skillReveal 0.18s ease-out;
+}
+
+.skill-details[hidden] {
+  display: none;
+}
+
+@keyframes skillReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-source {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.skill-details p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
 }
 
 /* İki Sütunlu Kartlar (Dil & İlgi Alanları) */
@@ -1115,6 +1199,10 @@ body {
 
   .cert-thumb-btn {
     display: none !important;
+  }
+
+  .skill-details {
+    display: block !important;
   }
 
   .cert-issuer {
